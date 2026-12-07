@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手机记账 App · 高保真原型总览</title>
+<style>
+  :root { --primary:#FFC53D; --text:#1F1F1F; --text-3:#8A8F99; --line:#EEF0F3; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding: 32px 28px 60px; background:#EDEFF2; color:var(--text);
+         font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .lead { color: var(--text-3); font-size: 13.5px; margin-bottom: 4px; }
+  .lead b { color: var(--text); }
+  .meta { font-size: 12.5px; color: var(--text-3); margin-bottom: 26px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 26px; }
+  .cell { background:#fff; border-radius: 14px; padding: 14px 14px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  .cell h3 { font-size: 14.5px; margin: 0 0 2px; }
+  .cell .ref { font-size: 11px; color: #A9AFB8; margin-bottom: 10px; }
+  .frame { width: 210px; height: 455px; margin: 0 auto; border: 1px solid var(--line); border-radius: 12px;
+           overflow: hidden; background: #F5F6F8; position: relative; }
+  .frame iframe { width: 390px; border: 0; transform: scale(0.5385); transform-origin: 0 0; height: 844px; }
+  .frame.tall { height: 910px; }
+  .frame.tall iframe { height: 1700px; }
+  .frame.tall2 { height: 1290px; }
+  .frame.tall2 iframe { height: 2400px; }
+  /* 比常规屏高一点、又没到 tall 那一档的页（S6a 完整榜单）*/
+  .frame.mid { height: 560px; }
+  .frame.mid iframe { height: 1040px; }
+  .cell p { font-size: 11.5px; color: var(--text-3); line-height: 1.6; margin: 10px 2px 0; }
+  .sec { font-size: 13px; font-weight: 700; color: #6B7280; margin: 34px 0 14px; letter-spacing: .5px; }
+  a { color: inherit; text-decoration: none; }
+  .cell:hover { box-shadow: 0 6px 18px rgba(0,0,0,.10); }
+</style>
+</head>
+<body>
+
+<h1>手机记账 App · 高保真原型总览</h1>
+<div class="meta">屏幕基准 390 × 844　·　实现语言 <b>Android 原生 Java</b>　·　语音转文字 <b>手机系统语音（机型没有时走云端识别）</b>　·　文本解析 <b>DeepSeek / 阿里千问（可切换）</b>　·　数据 <b>仅存本机、离线可用</b></div>
+<div style="margin:16px 0 6px;display:flex;flex-wrap:wrap;gap:12px;">
+  <a href="app-debug.apk" download style="display:inline-block;background:#FFC53D;color:#1F1F1F;font-weight:700;font-size:14px;padding:10px 18px;border-radius:10px;text-decoration:none;">下载安装包（APK）</a>
+  <a href="PRD.md" target="_blank" style="display:inline-block;background:#ffffff;color:#4B5563;font-weight:700;font-size:14px;padding:10px 18px;border-radius:10px;text-decoration:none;border:1px solid #EEF0F3;">查看需求文档（Markdown）</a>
+</div>
+
+<div class="sec">主流程</div>
+<div class="grid">
+  <div class="cell">
+    <h3><a href="s1-detail.html" target="_blank">S1 明细首页</a></h3>
+    <div class="ref">FR-S1-1 ~ FR-S1-9</div>
+    <div class="frame"><iframe src="s1-detail.html" scrolling="no"></iframe></div>
+    <p>按日分组 + 当日收支小计；行结构「分类胶囊 · 备注 — 金额」；<b>点金额或备注就地改</b>（不跳页）；底部导航改为<b>五槽等分</b>（明细｜账单｜＋记账｜语音｜我的），记账按钮<b>既居中又左右对称</b>、＋字带<b>铜钱圆圈背景</b>。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s2-add.html" target="_blank">S2 记账 · 支出</a></h3>
+    <div class="ref">FR-S2-1 ~ FR-S2-16</div>
+    <div class="frame"><iframe src="s2-add.html" scrolling="no"></iframe></div>
+    <p>分类纯文字网格（16 个 / 4 列，无图标）；顶部支出/收入切换；右上「管理分类」；键盘支持 +/− 连算。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s2b-add-income.html" target="_blank">S2 记账 · 收入</a></h3>
+    <div class="ref">FR-S2-1 / FR-S2-4</div>
+    <div class="frame"><iframe src="s2b-add-income.html" scrolling="no"></iframe></div>
+    <p>收入分类独立维护（6 个 / 3 列）；未选分类点完成时 toast 拦截并抖动分类区。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s3-datepicker.html" target="_blank">S3 日期选择</a></h3>
+    <div class="ref">FR-S3-1 ~ FR-S3-5</div>
+    <div class="frame"><iframe src="s3-datepicker.html" scrolling="no"></iframe></div>
+    <p>年/月/日三列滚轮 + 快捷「今天/昨天/前天」；禁止未来日期；天数随年月与闰年联动。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s4-edit.html" target="_blank">S4 行内改这笔</a></h3>
+    <div class="ref">FR-S4-1 ~ FR-S4-8</div>
+    <div class="frame"><iframe src="s4-edit.html" scrolling="no"></iframe></div>
+    <p>不跳页：金额就地变输入框 + 底部数字键盘；黄条上给「分类 ›」「日期 ›」「删除」三个入口；当日合计实时重算。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s4b-edit-category.html" target="_blank">S4b 行内改分类</a></h3>
+    <div class="ref">FR-S4-4 ~ FR-S4-6</div>
+    <div class="frame"><iframe src="s4b-edit-category.html" scrolling="no"></iframe></div>
+    <p>点「分类 ›」弹底部分类层（无图标网格 + 支出/收入切换）；改成收入分类则这笔性质随之变更。</p>
+  </div>
+</div>
+
+<div class="sec">统计与分析</div>
+<div class="grid">
+  <div class="cell">
+    <h3><a href="s5-bill.html" target="_blank">S5 账单 · 月账单</a></h3>
+    <div class="ref">FR-S5-1 ~ FR-S5-3, 7, 8</div>
+    <div class="frame"><iframe src="s5-bill.html" scrolling="no"></iframe></div>
+    <p>月结余大数 + 较上月差额；分类金额排名（带占比条）；按日汇总可点回明细定位。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s5b-bill-year.html" target="_blank">S5 账单 · 年账单</a></h3>
+    <div class="ref">FR-S5-4 ~ FR-S5-6</div>
+    <div class="frame"><iframe src="s5b-bill-year.html" scrolling="no"></iframe></div>
+    <p>年结余 / 年收入 / 年支出 / 月均支出；12 个月四列表格，未来月份灰化不可记账，点击进月度报告。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s6-month-report.html" target="_blank">S6 月度报告</a></h3>
+    <div class="ref">FR-S6-1 ~ FR-S6-11</div>
+    <div class="frame tall"><iframe src="s6-month-report.html" scrolling="no"></iframe></div>
+    <p>概览 → 支出类占比环形图 → 分类金额排名 → 单笔排行 Top5 → 每日趋势 → 近 6 月对比 + 环比前三 → 收入同结构（含自己的环形图）。右上角翻月只给滚轮入口（2026-09-07 去掉「◀ ▶」）。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s6a-rank-full.html" target="_blank">S6a 支出完整榜单</a></h3>
+    <div class="ref">FR-S6a-1 ~ FR-S6a-6</div>
+    <div class="frame mid"><iframe src="s6a-rank-full.html" scrolling="no"></iframe></div>
+    <p>「支出排行 · 查看更多」的落地页：当月全部支出按金额降序不截断，行样式与前 5 共用一套；点一行依旧回明细做行内编辑。</p>
+  </div>
+</div>
+
+<div class="sec">分类维护与其他</div>
+<div class="grid">
+  <div class="cell">
+    <h3><a href="s7-category-manage.html" target="_blank">S7 分类管理</a></h3>
+    <div class="ref">FR-S7-1 ~ FR-S7-10</div>
+    <div class="frame"><iframe src="s7-category-manage.html" scrolling="no"></iframe></div>
+    <p>支出/收入两个 Tab 独立维护；新增、重命名、删除、拖动排序；显示每个分类已记笔数。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s7b-delete-category.html" target="_blank">S7b 删除已用分类</a></h3>
+    <div class="ref">FR-S7-5</div>
+    <div class="frame"><iframe src="s7b-delete-category.html" scrolling="no"></iframe></div>
+    <p>已记笔数的分类删除前，提供同类可转入分类；不选则强制归入内置「未分类」，一笔账都不会丢。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s8-mine.html" target="_blank">S8 我的</a></h3>
+    <div class="ref">FR-S8-1 ~ FR-S8-4</div>
+    <div class="frame"><iframe src="s8-mine.html" scrolling="no"></iframe></div>
+    <p>分类管理入口 + CSV 导出 + 完整备份导出/导入（为了换手机能把账带走）+ 语音记账设置入口；除语音外不联网，账目只存本机。</p>
+  </div>
+</div>
+
+<div class="sec">语音记账（点底部「语音」进入 · 不用长按）</div>
+<div class="grid">
+  <div class="cell">
+    <h3><a href="s9-voice.html" target="_blank">S9 录音中</a></h3>
+    <div class="ref">FR-S9-1 ~ FR-S9-8</div>
+    <div class="frame"><iframe src="s9-voice.html" scrolling="no"></iframe></div>
+    <p>点底部「语音」就开始说，<b>不用一直按着</b>；边说边出实时字幕；默认最长 30 秒；说完点「说完了」。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s9d-voice-fail.html" target="_blank">S9d 失败弹框</a></h3>
+    <div class="ref">FR-S9b-8 / FR-S10-18</div>
+    <div class="frame"><iframe src="s9d-voice-fail.html" scrolling="no"></iframe></div>
+    <p>识别 / 解析失败提示<b>按来源拆分</b>并带状态码细节；三个出口：改用手记 / <b>语音AI配置</b>（跳 S10）/ 重新说。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s9a-voice-timeleft.html" target="_blank">S9a 剩余时间提醒</a></h3>
+    <div class="ref">FR-S9-9 ~ FR-S9-13</div>
+    <div class="frame"><iframe src="s9a-voice-timeleft.html" scrolling="no"></iframe></div>
+    <p><b>剩 10 秒进入警告态</b>：黄色提醒条里剩余秒数逐秒更新 + 短震动一次（同微信）；归零自动停止并送去解析，已说不丢字。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s9b-voice-review.html" target="_blank">S9b 单笔解析确认</a></h3>
+    <div class="ref">FR-S9-14 ~ FR-S9-19</div>
+    <div class="frame"><iframe src="s9b-voice-review.html" scrolling="no"></iframe></div>
+    <p>上面是识别原话，下面是带出的类型/分类/金额/备注/日期；<b>四个字段都能点着改</b>，确认前不写进账本。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s9c-voice-multi.html" target="_blank">S9c 一句话拆多笔</a></h3>
+    <div class="ref">FR-S9-20 ~ FR-S9-26</div>
+    <div class="frame"><iframe src="s9c-voice-multi.html" scrolling="no"></iframe></div>
+    <p>说几笔拆几笔逐条确认；<b>没听到的金额标黄等你补</b>；分类没匹配上时 <b>AI 只建议新建，必须你点「确认新建」才真的建</b>。</p>
+  </div>
+  <div class="cell">
+    <h3><a href="s10-voice-settings.html" target="_blank">S10 语音与 AI 设置</a></h3>
+    <div class="ref">FR-S10-1 ~ FR-S10-19</div>
+    <div class="frame tall"><iframe src="s10-voice-settings.html" scrolling="no"></iframe></div>
+    <p>两段式配置：<b>语音识别（默认手机系统语音，云端识别为可选增强）</b> + <b>文本解析（DeepSeek / 阿里千问，可切）</b>；因 <b>DeepSeek 只收文字不收音频</b>；含录音时长 30 秒默认、解析用量与隐私边界。</p>
+  </div>
+</div>
+
+</body>
+</html>

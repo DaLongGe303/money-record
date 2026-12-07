@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S2 记账 · 收入</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .catzone { padding-top: 6px; }
+  .stack { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .keypad { margin-top: auto; }
+  .keypad .kp { height: 60px; }
+  .catgrid.income { grid-template-columns: repeat(3, 1fr); }
+  .catgrid.income .cg { height: 44px; font-size: 15px; }
+  .hint-line { font-size: 12px; color: var(--text-4); padding: 10px 2px 0; }
+</style>
+</head>
+<body class="screen-fixed" style="display:flex;flex-direction:column">
+
+<div class="statusbar">
+  <span class="sb-time">15:09</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">4G</span>
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="typebar">
+  <div class="tb-type">支出</div>
+  <div class="tb-type on">收入</div>
+  <div class="tb-cancel">取消</div>
+</div>
+
+<div class="catzone">
+  <div class="cz-head">
+    <span class="cz-manage">管理分类</span>
+  </div>
+  <div class="catgrid income">
+    <div class="cg">工资</div>
+    <div class="cg">奖金</div>
+    <div class="cg">理财</div>
+    <div class="cg">报销</div>
+    <div class="cg">红包</div>
+    <div class="cg">其他</div>
+  </div>
+  <div class="hint-line">收入分类与支出分类相互独立，各自在「管理分类」中维护</div>
+</div>
+
+<div style="height:10px;background:var(--bg)"></div>
+
+<div class="stack">
+  <div class="amount-echo">
+    <span class="ae-tag">未选择分类</span>
+    <span class="ae-num" style="color:var(--text-4)">0.00</span>
+  </div>
+  <div class="rmk-bar">
+    <span class="rb-k">备注</span>
+    <span class="rb-v">点击填写备注（选填）</span>
+  </div>
+
+  <div class="keypad">
+    <div class="kp">7</div><div class="kp">8</div><div class="kp">9</div>
+    <div class="kp date"><span class="cal">▦</span>今天</div>
+
+    <div class="kp">4</div><div class="kp">5</div><div class="kp">6</div>
+    <div class="kp fn">+</div>
+
+    <div class="kp">1</div><div class="kp">2</div><div class="kp">3</div>
+    <div class="kp fn">−</div>
+
+    <div class="kp">.</div><div class="kp">0</div>
+    <div class="kp del">⌫</div>
+    <div class="kp done">完成</div>
+  </div>
+</div>
+
+<div class="toast">请先选择分类</div>
+<div class="home-indicator" style="bottom:4px"></div>
+
+</body>
+</html>

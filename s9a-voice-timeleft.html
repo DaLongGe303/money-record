@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S9a 语音记账 · 剩余时间提醒</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { display: flex; flex-direction: column; background: var(--bg); position: relative; }
+  .list { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 0 12px; }
+  .dayhead { padding-top: 12px; }
+  .mask { position: absolute; inset: 0; background: rgba(0,0,0,.5); z-index: 55; }
+  .sheet { left: 0; right: 0; bottom: 0; position: absolute; z-index: 60; background: #fff;
+           border-radius: 18px 18px 0 0; padding: 0 0 12px; }
+  .sh-hd { display: flex; align-items: baseline; gap: 10px; padding: 16px 16px 6px; }
+  .sh-hd .t { font-size: 16.5px; font-weight: 700; }
+  .sh-hd .s { font-size: 11.5px; color: var(--text-4); }
+  .sh-hd .mg { margin-left: auto; font-size: 12.5px; color: var(--text-2); border: 1px solid var(--line);
+               border-radius: 20px; padding: 3px 11px; }
+
+  /* 警告态：整块转主色深，剩余秒数写在文案里（不再放超大数字） */
+  .warn-band { margin: 10px 16px 0; background: #FFF7E6; border: 1px solid #F0D08A;
+               border-radius: 12px; padding: 11px 13px; }
+  .warn-txt { min-width: 0; }
+  .warn-txt .w1 { font-size: 14.5px; font-weight: 700; color: #8A6B1F; }
+  .warn-txt .w1 b { font-size: 17px; color: var(--primary-deep); font-variant-numeric: tabular-nums; }
+  .warn-txt .w2 { font-size: 11.5px; color: #9A7B33; margin-top: 3px; line-height: 1.55; }
+
+  .rec-zone { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 16px 6px; }
+  .wave { display: flex; align-items: center; gap: 3.5px; height: 34px; }
+  .wave i { display: block; width: 3.5px; border-radius: 2px; background: #E8CE93; }
+  .wave i.hot { background: var(--primary-deep); }
+  .rec-timer { font-size: 12.5px; color: var(--text-4); font-variant-numeric: tabular-nums; }
+  .rec-timer b { font-size: 15px; color: var(--primary-deep); font-weight: 700; }
+
+  .live-lb { font-size: 11px; color: var(--text-4); margin: 8px 16px 5px; }
+  .live { margin: 0 16px; background: #F5F6F8; border-left: 3px solid var(--primary);
+          border-radius: 0 8px 8px 0; padding: 11px 12px; min-height: 56px;
+          font-size: 14px; line-height: 1.7; color: var(--text); }
+  .live .cur { color: var(--primary-deep); font-weight: 700; }
+
+  .btns { display: flex; gap: 10px; padding: 14px 16px 2px; }
+  .btns span { flex: 1; text-align: center; padding: 13px 0; border-radius: 10px; font-size: 15.5px;
+               font-weight: 600; background: var(--chip); color: var(--text-2); }
+  .btns .pri { background: var(--primary); color: var(--text); font-weight: 700; }
+  .foot-note { font-size: 10.5px; color: var(--text-4); padding: 12px 16px 0; line-height: 1.65; }
+</style>
+</head>
+<body class="screen-fixed">
+
+<div class="statusbar">
+  <span class="sb-time">15:18</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="appbar">轻记账</div>
+
+<div class="summary">
+  <div class="sm-month">
+    <div class="sm-label">2026年</div>
+    <div class="sm-value">08<span class="u">月</span><span class="sm-caret">▼</span></div>
+  </div>
+  <div class="sm-sep"></div>
+  <div class="sm-cell">
+    <div class="sm-label">结余</div>
+    <div class="sm-value">-737<span class="cents">.16</span></div>
+  </div>
+  <div class="sm-cell">
+    <div class="sm-label">收入</div>
+    <div class="sm-value">135<span class="cents">.50</span></div>
+  </div>
+  <div class="sm-cell">
+    <div class="sm-label">支出</div>
+    <div class="sm-value">872<span class="cents">.66</span></div>
+  </div>
+</div>
+
+<div class="list">
+  <div class="dayhead">
+    <span class="dh-date">08月28日 星期五</span>
+    <span class="dh-sums">支出 <b>12.00</b></span>
+  </div>
+  <div class="rec">
+    <span class="cat">餐饮</span>
+    <span class="rmk">早餐 · 豆浆油条</span>
+    <span class="amt">-12.00</span>
+  </div>
+</div>
+
+<div class="mask"></div>
+
+<div class="sheet">
+  <div class="sh-hd">
+    <span class="t">说一笔账</span>
+    <span class="s">剩 10 秒起进入提醒态（带震动）</span>
+    <span class="mg">取消</span>
+  </div>
+
+  <div class="warn-band">
+    <div class="warn-txt">
+      <div class="w1">还剩 <b>7</b> 秒，说完就点「说完了」</div>
+      <div class="w2">到 30 秒自动停止并发送，不会截断丢字</div>
+    </div>
+  </div>
+
+  <div class="rec-zone">
+    <div class="wave">
+      <i style="height:6px"></i><i style="height:12px"></i><i style="height:20px"></i>
+      <i class="hot" style="height:28px"></i><i style="height:16px"></i><i style="height:24px"></i>
+      <i class="hot" style="height:34px"></i><i style="height:14px"></i><i style="height:22px"></i>
+      <i style="height:10px"></i><i style="height:18px"></i><i class="hot" style="height:30px"></i>
+      <i style="height:16px"></i><i style="height:8px"></i><i style="height:20px"></i>
+    </div>
+    <div class="rec-timer"><b>00:23</b> / 00:30</div>
+  </div>
+
+  <div class="live-lb">实时识别 · 边说边出字</div>
+  <div class="live">“昨天超市买菜76块8，中午吃饭花了34，还有老王还了我135<span class="cur">▍</span></div>
+
+  <div class="btns"><span>取消</span><span class="pri">说完了</span></div>
+
+  <div class="foot-note">
+    提醒方式与微信语音一致：黄色提醒条里的剩余秒数以 1 秒为步进逐秒更新（不另设大号倒计时），同时手机短震动一次；剩余归零即自动结束录音并送去解析，已说内容不丢。
+  </div>
+</div>
+
+<div class="home-indicator" style="bottom:4px;z-index:70"></div>
+
+</body>
+</html>

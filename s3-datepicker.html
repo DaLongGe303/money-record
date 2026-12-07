@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S3 日期选择浮层</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .catzone { padding-top: 6px; }
+  .stack { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .keypad { margin-top: auto; }
+  .keypad .kp { height: 60px; }
+  .kp.date.picked { color: var(--primary-deep); }
+  .sheet { box-shadow: 0 -6px 24px rgba(0,0,0,.10); }
+  .quick { display: flex; gap: 8px; padding: 12px 16px 2px; }
+  .quick .q { font-size: 12.5px; color: var(--text-2); background: var(--chip); border-radius: 16px; padding: 6px 13px; }
+  .quick .q.on { background: var(--primary-soft); color: #8A6B1F; font-weight: 700; }
+  .wheel-tip { text-align: center; font-size: 11.5px; color: var(--text-4); padding-top: 6px; }
+</style>
+</head>
+<body class="screen-fixed" style="display:flex;flex-direction:column">
+
+<div class="statusbar">
+  <span class="sb-time">15:09</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">4G</span>
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="typebar">
+  <div class="tb-type on">支出</div>
+  <div class="tb-type">收入</div>
+  <div class="tb-cancel">取消</div>
+</div>
+
+<div class="catzone">
+  <div class="cz-head"><span class="cz-manage">管理分类</span></div>
+  <div class="catgrid">
+    <div class="cg">线上买菜</div><div class="cg on">餐饮</div><div class="cg">交通</div><div class="cg">购物</div>
+    <div class="cg">电费</div><div class="cg">燃气费</div><div class="cg">孩子</div><div class="cg">住房</div>
+    <div class="cg">日用</div><div class="cg">通讯</div><div class="cg">医疗</div><div class="cg">娱乐</div>
+    <div class="cg">服饰</div><div class="cg">居家</div><div class="cg">长辈</div><div class="cg">社交</div>
+  </div>
+</div>
+
+<div style="height:10px;background:var(--bg)"></div>
+
+<div class="stack">
+  <div class="amount-echo">
+    <span class="ae-tag">已选：餐饮</span>
+    <span class="ae-num">9.90</span>
+  </div>
+  <div class="rmk-bar">
+    <span class="rb-k">备注</span><span class="rb-v filled">饼丝</span><span class="rb-cnt">2/30</span>
+  </div>
+  <div class="keypad">
+    <div class="kp">7</div><div class="kp">8</div><div class="kp">9</div>
+    <div class="kp date picked"><span class="cal">▦</span>08-27</div>
+    <div class="kp">4</div><div class="kp">5</div><div class="kp">6</div>
+    <div class="kp fn">+</div>
+    <div class="kp">1</div><div class="kp">2</div><div class="kp">3</div>
+    <div class="kp fn">−</div>
+    <div class="kp">.</div><div class="kp">0</div>
+    <div class="kp del">⌫</div><div class="kp done">完成</div>
+  </div>
+</div>
+
+<!-- ===== 浮层 ===== -->
+<div class="sheet-mask"></div>
+<div class="sheet">
+  <div class="sh-head">
+    <span class="sh-x">取消</span>
+    <span>选择日期</span>
+    <span class="sh-ok">确定</span>
+  </div>
+
+  <div class="quick">
+    <span class="q on">今天 08-27</span>
+    <span class="q">昨天</span>
+    <span class="q">前天</span>
+    <span class="q">08-16</span>
+  </div>
+
+  <div class="wheel">
+    <div class="wl">
+      <div class="row">2024</div>
+      <div class="row">2025</div>
+      <div class="row cur selbox">2026</div>
+    </div>
+    <div class="wl">
+      <div class="row">6</div>
+      <div class="row">7</div>
+      <div class="row cur selbox">8</div>
+    </div>
+    <div class="wl">
+      <div class="row">25</div>
+      <div class="row">26</div>
+      <div class="row cur selbox">27</div>
+    </div>
+  </div>
+  <div class="wheel-tip">不可选择未来日期 · 年份范围 2015 – 当前年 · 天数随年月与闰年联动</div>
+</div>
+
+</body>
+</html>

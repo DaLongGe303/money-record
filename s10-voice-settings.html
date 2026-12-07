@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S10 语音与 AI 设置</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { background: var(--bg); }
+  .grp { font-size: 12px; color: var(--text-4); padding: 16px 4px 6px; font-weight: 600; }
+  .grp .gh { color: var(--text-2); font-size: 12.5px; }
+  .menu .mi .mi-l { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; padding-right: 12px; }
+  .menu .mi .mi-d { font-size: 11px; color: var(--text-4); font-weight: 400; line-height: 1.5; }
+  .sw { width: 40px; height: 23px; border-radius: 12px; background: var(--primary); position: relative; }
+  .sw::after { content:""; position:absolute; right: 2.5px; top: 2.5px; width: 18px; height: 18px;
+               border-radius: 50%; background: #fff; }
+  .sw.off { background: #DCDFE6; }
+  .sw.off::after { left: 2.5px; right: auto; }
+  .key { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2);
+         background: var(--chip); border-radius: 5px; padding: 2px 7px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #16A34A; display: inline-block; }
+  .tst { font-size: 12px; color: var(--primary-deep); border: 1px solid var(--primary-deep);
+         border-radius: 20px; padding: 2px 11px; margin-left: 6px; }
+  .badge { font-size: 10.5px; color: #8A6B1F; background: #FFF1C9; border-radius: 4px;
+           padding: 1px 5px; font-weight: 600; margin-left: 4px; }
+  .usage { flex: 0 0 96px; height: 5px; border-radius: 3px; background: var(--chip); overflow: hidden; }
+  .usage i { display: block; height: 100%; width: 16%; background: var(--primary); }
+  .notice { background: #FFF9E8; border: 1px solid #F2E2B6; border-radius: 12px; padding: 13px 14px;
+            font-size: 12px; line-height: 1.75; color: #7A5B14; margin-top: 12px; }
+  .notice b { color: #5E4409; }
+  .notice .nh { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #5E4409; }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <span class="sb-time">15:21</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="appbar"><span class="ab-back">‹</span>语音记账设置</div>
+
+<div class="page">
+
+  <div class="grp">总开关</div>
+  <div class="menu">
+    <div class="mi">
+      <div class="mi-l">启用语音记账<span class="mi-d">关闭后底部「语音」按钮变灰，只留手动记账</span></div>
+      <div class="mi-r"><span class="sw"></span></div>
+    </div>
+  </div>
+
+  <div class="grp"><span class="gh">① 把话说成字</span> · 语音识别</div>
+  <div class="menu">
+    <div class="mi">
+      <div class="mi-l">识别服务商<span class="mi-d">机型有系统语音服务时显示<b>手机系统语音</b>（免费、不用填 Key）；没有时显示已接入的<b>火山豆包云</b>（需配 Key）</span></div>
+      <div class="mi-r">手机系统语音<span class="badge">免费</span>›</div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">云端识别增强<span class="badge" style="color:#9CA3AF;background:#F2F3F5;">无系统语音必开</span><span class="mi-d">手机没有系统语音服务时<b>必须开启才能语音记账</b>；开启后由本应用录音上传火山云端转写（走「录音文件识别 2.0」标准版接口），按量计费需另注册拿 Key</span></div>
+      <div class="mi-r">未开启 ›</div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">识别模式<span class="mi-d">实时回显字幕；<b>仅系统语音可用时显示此行</b>，云端识别为录完一次送转写、说完一次性出字</span></div>
+      <div class="mi-r">流式 · 实时字幕 ›</div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">识别不可用时提醒我<span class="mi-d">机型没装语音服务时直接告诉你，不让你白说一遍</span></div>
+      <div class="mi-r"><span class="sw"></span></div>
+    </div>
+  </div>
+
+  <div class="grp"><span class="gh">② 把话变成账</span> · AI 解析</div>
+  <div class="menu">
+    <div class="mi">
+      <div class="mi-l">解析服务商<span class="mi-d">已接入：<b>DeepSeek、阿里千问</b>，同一套接口可换</span></div>
+      <div class="mi-r">DeepSeek ›</div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">API Key<span class="mi-d">Key 按服务商分开存，切回去不用重填</span></div>
+      <div class="mi-r"><span class="key">sk-••••••••••3f7a</span>更换 ›</div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">模型<span class="mi-d">点开<b>联网自动拉取该服务商当前可用模型</b>（厂商上新即选到，阿里展示官方名），没网 / 没 Key 时回落内置常用模型</span></div>
+      <div class="mi-r">DeepSeek-V4-Flash ›</div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">连接状态</div>
+      <div class="mi-r"><span class="dot"></span>已连通 128ms<span class="tst">测试</span></div>
+    </div>
+  </div>
+
+  <div class="grp">录音与发送</div>
+  <div class="menu">
+    <div class="mi">
+      <div class="mi-l">最长录音时长<span class="mi-d">可选 15 / 30 / 60 秒</span></div>
+      <div class="mi-r">30 秒（默认）›</div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">剩余时间提醒<span class="mi-d">剩 10 秒起弹出黄色提醒条告知剩余秒数 + 短震动一次，同微信</span></div>
+      <div class="mi-r"><span class="sw"></span></div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">停顿自动结束<span class="mi-d">说完没声超过这个时间就自己停</span></div>
+      <div class="mi-r">1.5 秒 ›</div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">到点自动发送<span class="mi-d">归零即停止并送去解析，已说的内容不截断丢字</span></div>
+      <div class="mi-r"><span class="sw"></span></div>
+    </div>
+  </div>
+
+  <div class="grp">解析行为</div>
+  <div class="menu">
+    <div class="mi">
+      <div class="mi-l">一句话拆多笔<span class="mi-d">「买菜76，老王还我135」拆成两笔逐条确认</span></div>
+      <div class="mi-r"><span class="sw"></span></div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">AI 建议新建分类<span class="mi-d">只在没匹配上时提建议，必须你点「确认新建」才真的建</span></div>
+      <div class="mi-r"><span class="sw"></span></div>
+    </div>
+    <!-- 2026-09-09 用户拍板去除「没说的金额自动猜」「说完直接入账」两行：缺金额由解析 AI 发现后标黄提示补，入账前一律先过目（FR-S10-13） -->
+  </div>
+
+  <div class="grp">用量与费用</div>
+  <div class="menu">
+    <div class="mi">
+      <div class="mi-l">语音总量<span class="mi-d">当前识别服务商<b>识别成功的累计时长与次数</b>；按服务商分桶统计，切换不丢；不展示金额</span></div>
+      <div class="mi-r">12 次 · 3 分 20 秒 ›</div>
+    </div>
+    <div class="mi">
+      <div class="mi-l">解析总量<span class="mi-d">当前解析模型的累计调用次数与 token 用量；按服务商分桶统计，切换不丢；不展示金额</span></div>
+      <div class="mi-r">26 次 · 1.8 万 token ›</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <div class="nh">联网与隐私（用语音前请看一眼）</div>
+    1. 除语音记账外，其他功能<b>不联网</b>；账目数据默认只存在手机本机。<br>
+    2. 录音在手机<b>系统语音服务里</b>完成转文字，<b>不上传到第三方语音平台</b>；上云的只有转出来的<b>原话文字</b> + <b>分类名称列表</b>（让 AI 只在你已有的分类里选）。<b>不发送任何历史账目</b>。<br>
+    3. 录音与原话只用于本次解析，<b>不落库、不进备份文件</b>；语音记录本身不设备份。<br>
+    4. AI 解析的 Key 用系统 Keystore 加密存本机，<b>不包含在导出的备份文件里</b>，换手机要重新填一次。<br>
+    5. 只申请<b>网络</b>和<b>麦克风</b>两项权限；麦克风权限在第一次说话时索取，拒绝后手动记账照常用。
+  </div>
+
+</div>
+
+</body>
+</html>

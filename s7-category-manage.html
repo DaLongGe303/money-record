@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S7 分类管理</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { background: var(--bg); min-height: 0; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px 10px; background: #fff; }
+  .nav .nv-b { font-size: 20px; font-weight: 700; }
+  .nav .nv-t { font-size: 16.5px; font-weight: 700; }
+  .nav .nv-p { width: 34px; font-size: 12.5px; color: var(--text-3); text-align: right; }
+  .tabs { background: #fff; display: flex; border-bottom: 1px solid var(--line); }
+  .tabs .tb { flex: 1; text-align: center; padding: 12px 0 10px; font-size: 15.5px; color: var(--text-3); position: relative; font-weight: 600; }
+  .tabs .tb.on { color: var(--text); }
+  .tabs .tb.on::after { content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:28px; height:3px; border-radius:2px; background:var(--primary); }
+  .listwrap { padding: 0 12px 26px; }
+  .tip { font-size: 11.5px; color: var(--text-4); padding: 10px 4px 0; line-height: 1.7; }
+  .mg .used { font-size: 11.5px; color: var(--text-3); }
+  .mg .unused { font-size: 11.5px; color: var(--text-4); }
+  .mg .sys { font-size: 10px; color: #8A6B1F; background: var(--primary-soft); border-radius: 5px; padding: 1px 5px; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<div class="statusbar" style="background:#fff">
+  <span class="sb-time">15:14</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">4G</span>
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="nav">
+  <span class="nv-b">‹</span>
+  <span class="nv-t">管理分类</span>
+  <span class="nv-p">完成</span>
+</div>
+
+<div class="tabs">
+  <div class="tb on">支出分类（17）</div>
+  <div class="tb">收入分类（6）</div>
+</div>
+
+<div class="listwrap">
+  <div class="mgmt">
+    <div class="mg"><span class="drag">⠿</span><span class="nm">线上买菜<span class="sys">预置</span></span><span class="used">已记 2 笔</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">餐饮<span class="sys">预置</span></span><span class="used">已记 5 笔</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">交通<span class="sys">预置</span></span><span class="used">已记 6 笔</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">购物<span class="sys">预置</span></span><span class="used">已记 2 笔</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">电费<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">燃气费<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">孩子<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">住房<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">日用<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">通讯<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">医疗<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">娱乐<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">服饰<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">居家<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">长辈<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">社交<span class="sys">预置</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">猫粮<span style="font-size:10px;color:#9aa0aa;background:#F2F3F5;border-radius:5px;padding:1px 5px;margin-left:6px">自定义</span></span><span class="unused">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+  </div>
+
+  <a class="btn-add">+ 新增分类（最多 6 字，同类型内不可重名）</a>
+
+  <div class="tip">
+    · 长按左侧 ⠿ 上下拖动可调整顺序，顺序与记账页的分类网格一致<br>
+    · 已被使用的分类不可直接删除，需先「迁移到其他分类」或「删除并归入未分类」<br>
+    · 预置分类同样可重命名、可删除、可排序，行为与自定义分类一致<br>
+    · 每类最多 50 个分类，达上限后「新增分类」置灰
+  </div>
+</div>
+
+</body>
+</html>

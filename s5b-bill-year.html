@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S5 账单 · 年账单</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { background: #fff; }
+  .hd { display: flex; align-items: center; gap: 10px; padding: 6px 14px 2px; }
+  .hd .yr { font-size: 19px; font-weight: 700; }
+  .hd .seg { margin-left: auto; }
+  .hd .seg .sg { padding: 6px 16px; font-size: 13.5px; }
+  .sumcard { background: var(--primary); border-radius: 18px; margin: 12px 12px 0; padding: 16px 20px 14px; position: relative; overflow: hidden; }
+  .sumcard .sc-k { font-size: 13px; color: rgba(31,31,31,.62); }
+  .sumcard .sc-v { font-size: 32px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .sumcard .sc-row { display: flex; gap: 26px; margin-top: 10px; font-size: 12.5px; }
+  .sumcard .sc-row b { font-size: 15.5px; font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .sumcard .mark { position: absolute; right: 14px; top: 16px; font-size: 70px; font-weight: 700; color: rgba(255,255,255,.42); line-height: 1; }
+  .tblwrap { padding: 0 16px; }
+  .tbl { margin-top: 14px; }
+  .tbl tbody td { padding: 11px 0; }
+  .tbl .neg { color: var(--text); }
+  .tbl .pos { color: var(--income); }
+  .tbl .m { font-weight: 600; }
+  .tbl tr.zero td { color: var(--text-4); }
+  .tbl tr.future td { background: #FAFBFC; color: #D3D7DD; }
+  .tbl tr.future td:first-child { border-radius: 6px 0 0 6px; }
+  .tbl tr.future td:last-child { border-radius: 0 6px 6px 0; }
+  .tbl tr.cur td { background: #FFF8E6; font-weight: 700; }
+  .tbl tr.cur td:first-child { border-radius: 6px 0 0 6px; }
+  .tbl tr.cur td:last-child { border-radius: 0 6px 6px 0; }
+  .colhint { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-4); padding: 6px 2px 0; }
+</style>
+</head>
+<body class="screen-fixed">
+
+<div class="statusbar">
+  <span class="sb-time">15:10</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">4G</span>
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="hd">
+  <span class="yr">2026年 <span style="font-size:13px">▼</span></span>
+  <span class="seg segmented">
+    <span class="sg">月账单</span><span class="sg on">年账单</span>
+  </span>
+</div>
+
+<div class="sumcard">
+  <div class="mark">¥</div>
+  <div class="sc-k">年结余</div>
+  <div class="sc-v">-796.47</div>
+  <div class="sc-row">
+    <span>年收入 <b>135.50</b></span>
+    <span>年支出 <b>931.97</b></span>
+    <span>月均支出 <b>77.66</b></span>
+  </div>
+</div>
+
+<div class="tblwrap">
+  <table class="tbl">
+    <thead>
+      <tr><th>月份</th><th class="r">月收入</th><th class="r">月支出</th><th class="r">月结余</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr class="zero"><td class="m">1月</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="chev">›</td></tr>
+      <tr class="zero"><td class="m">2月</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="chev">›</td></tr>
+      <tr class="zero"><td class="m">3月</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="chev">›</td></tr>
+      <tr class="zero"><td class="m">4月</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="chev">›</td></tr>
+      <tr><td class="m">5月</td><td class="r">0.00</td><td class="r">59.31</td><td class="r neg">-59.31</td><td class="chev">›</td></tr>
+      <tr><td class="m">6月</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="chev">›</td></tr>
+      <tr class="zero"><td class="m">7月</td><td class="r">0.00</td><td class="r">0.00</td><td class="r">0.00</td><td class="chev">›</td></tr>
+      <tr class="cur"><td class="m">8月</td><td class="r">135.50</td><td class="r">872.66</td><td class="r neg">-737.16</td><td class="chev">›</td></tr>
+      <tr class="future"><td class="m">9月</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="chev"></td></tr>
+      <tr class="future"><td class="m">10月</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="chev"></td></tr>
+      <tr class="future"><td class="m">11月</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="chev"></td></tr>
+      <tr class="future"><td class="m">12月</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="chev"></td></tr>
+    </tbody>
+  </table>
+  <div class="colhint">
+    <span>黄底为当前月，灰底为未来月份不可记账</span><span>点击月份行 → 月度报告 ›</span>
+  </div>
+</div>
+
+<div class="tabbar">
+  <div class="tb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span>明细</span>
+  </div>
+  <div class="tb on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V11"/><path d="M11 20V6"/><path d="M16 20v-7"/><path d="M21 20v-4"/></svg>
+    <span>账单</span>
+  </div>
+  <div class="tb-add">
+    <div class="plus"><i>+</i></div>
+    <div class="tb-txt">记账</div>
+  </div>
+  <div class="tb tb-voice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.6" width="6" height="11.2" rx="3"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0"/><path d="M12 18v3.2"/></svg>
+    <span>语音</span>
+  </div>
+  <div class="tb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.7 4-5.6 7.5-5.6s6.3 1.9 7.5 5.6"/></svg>
+    <span>我的</span>
+  </div>
+</div>
+<div class="home-indicator"></div>
+
+</body>
+</html>

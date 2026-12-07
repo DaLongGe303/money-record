@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S5 账单 · 月账单</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { background: #fff; }
+  .hd { display: flex; align-items: center; gap: 10px; padding: 6px 14px 2px; }
+  .hd .yr { font-size: 19px; font-weight: 700; }
+  .hd .seg { margin-left: auto; }
+  .hd .seg .sg { padding: 6px 16px; font-size: 13.5px; }
+  .sumcard {
+    background: var(--primary); border-radius: 18px; margin: 12px 12px 0; padding: 18px 20px 16px;
+    position: relative; overflow: hidden;
+  }
+  .sumcard .sc-k { font-size: 13px; color: rgba(31,31,31,.62); }
+  .sumcard .sc-v { font-size: 34px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .sumcard .sc-d { font-size: 12px; color: rgba(31,31,31,.6); margin-top: -4px; }
+  .sumcard .sc-row { display: flex; gap: 28px; margin-top: 12px; font-size: 13px; }
+  .sumcard .sc-row b { font-size: 16px; font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .sumcard .mark {
+    position: absolute; right: 12px; top: 14px; font-size: 74px; font-weight: 700;
+    color: rgba(255,255,255,.42); line-height: 1;
+  }
+  .sec { padding: 0 16px; }
+  .sec-hd { display: flex; align-items: baseline; justify-content: space-between; padding: 22px 0 4px; }
+  .sec-hd .t { font-size: 16.5px; font-weight: 700; }
+  .sec-hd .m { font-size: 12px; color: var(--text-4); }
+  .rk2 { display: grid; grid-template-columns: 16px 1fr 48px 62px; gap: 9px; align-items: center;
+         padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .rk2:last-child { border-bottom: 0; }
+  .rk2 .no { font-size: 12px; font-weight: 700; color: var(--text-4); }
+  .rk2 .nm { font-size: 14.5px; }
+  .rk2 .track { height: 4px; background: var(--line); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+  .rk2 .track i { display: block; height: 100%; border-radius: 2px; }
+  .rk2 .pct { text-align: right; color: var(--text-3); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .rk2 .money { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dayrow { display: grid; grid-template-columns: 96px 1fr 1fr 16px; gap: 8px; padding: 12px 0;
+            border-bottom: 1px solid var(--line); font-size: 14px; align-items: center; }
+  .dayrow:last-child { border-bottom: 0; }
+  .dayrow .d { color: var(--text-2); }
+  .dayrow .v { text-align: right; font-variant-numeric: tabular-nums; }
+  .dayrow .v.in { color: var(--income); }
+  .dayrow .chev { color: var(--text-4); text-align: right; }
+  .foot { padding: 14px 0 0; }
+</style>
+</head>
+<body class="screen-fixed">
+
+<div class="statusbar">
+  <span class="sb-time">15:10</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">4G</span>
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="hd">
+  <span class="yr">2026年 <span style="font-size:13px">▼</span></span>
+  <span class="seg segmented">
+    <span class="sg on">月账单</span><span class="sg">年账单</span>
+  </span>
+</div>
+
+<div class="sumcard">
+  <div class="mark">¥</div>
+  <div class="sc-k">8月结余</div>
+  <div class="sc-v">-737.16</div>
+  <div class="sc-d">较上月结余 -737.16（7月 0.00）</div>
+  <div class="sc-row">
+    <span>收入 <b>135.50</b></span>
+    <span>支出 <b>872.66</b></span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-hd">
+    <span class="t">支出分类排名</span>
+    <span class="m">共 872.66 · 15 笔</span>
+  </div>
+  <div class="rk2">
+    <span class="no">1</span>
+    <span class="nm">交通<div class="track"><i style="width:100%;background:var(--c2)"></i></div></span>
+    <span class="pct">74.9%</span><span class="money">653.50</span>
+  </div>
+  <div class="rk2">
+    <span class="no">2</span>
+    <span class="nm">购物<div class="track"><i style="width:12.8%;background:var(--c3)"></i></div></span>
+    <span class="pct">9.6%</span><span class="money">83.70</span>
+  </div>
+  <div class="rk2">
+    <span class="no">3</span>
+    <span class="nm">线上买菜<div class="track"><i style="width:11.8%;background:var(--c4)"></i></div></span>
+    <span class="pct">8.8%</span><span class="money">76.84</span>
+  </div>
+  <div class="rk2">
+    <span class="no">4</span>
+    <span class="nm">餐饮<div class="track"><i style="width:9.0%;background:var(--c1)"></i></div></span>
+    <span class="pct">6.7%</span><span class="money">58.62</span>
+  </div>
+
+  <div class="sec-hd">
+    <span class="t">按日汇总</span>
+    <span class="m">点击某天 → 明细定位</span>
+  </div>
+  <div class="dayrow"><span class="d">08-19 周三</span><span></span><span class="v">9.80</span><span class="chev">›</span></div>
+  <div class="dayrow"><span class="d">08-18 周二</span><span></span><span class="v">69.05</span><span class="chev">›</span></div>
+  <div class="dayrow"><span class="d">08-17 周一</span><span></span><span class="v">32.40</span><span class="chev">›</span></div>
+  <div class="dayrow"><span class="d">08-16 周日</span><span class="v in">+135.50</span><span class="v">315.50</span><span class="chev">›</span></div>
+  <div class="dayrow"><span class="d">08-14 周五</span><span></span><span class="v">326.35</span><span class="chev">›</span></div>
+  <div class="foot"></div>
+</div>
+
+<div class="tabbar">
+  <div class="tb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span>明细</span>
+  </div>
+  <div class="tb on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V11"/><path d="M11 20V6"/><path d="M16 20v-7"/><path d="M21 20v-4"/></svg>
+    <span>账单</span>
+  </div>
+  <div class="tb-add">
+    <div class="plus"><i>+</i></div>
+    <div class="tb-txt">记账</div>
+  </div>
+  <div class="tb tb-voice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.6" width="6" height="11.2" rx="3"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0"/><path d="M12 18v3.2"/></svg>
+    <span>语音</span>
+  </div>
+  <div class="tb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.7 4-5.6 7.5-5.6s6.3 1.9 7.5 5.6"/></svg>
+    <span>我的</span>
+  </div>
+</div>
+<div class="home-indicator"></div>
+
+</body>
+</html>

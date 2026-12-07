@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S6a 支出完整榜单</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { background: var(--bg); min-height: 0; }
+  /* 导航条与 S7 同一套：‹ + 居中标题，右上角不放动作（本页无可提交的东西） */
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px 10px; background: #fff; }
+  .nav .nv-b { font-size: 20px; font-weight: 700; width: 34px; }
+  .nav .nv-t { font-size: 16.5px; font-weight: 700; text-align: center; flex: 1; }
+  .nav .nv-p { width: 34px; }
+
+  /* 汇总带：两个数与 S6 卡片、S5 月账单同源，不在这里重算 */
+  .sum { background: #fff; padding: 0 16px 12px; display: flex; align-items: baseline; justify-content: space-between; }
+  .sum .n { font-size: 13.5px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .sum .n b { font-weight: 700; color: var(--text); }
+  .sum .sort { font-size: 11.5px; color: var(--text-4); }
+  .sep { height: 1px; background: var(--line); }
+
+  /* 行样式与 S6「支出排行」里的单笔行完全一致（实现上共用同一份布局） */
+  .rank { background: #fff; padding: 2px 16px 16px; }
+  .rank .li { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .rank .li:last-child { border-bottom: 0; }
+  .rank .idx { min-width: 18px; font-size: 12px; font-weight: 700; color: var(--text-4); font-variant-numeric: tabular-nums; }
+  .rank .idx.hi { color: var(--primary-deep); }
+  .rank .body { flex: 1; min-width: 0; }
+  .rank .body .n { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank .body .d { font-size: 11.5px; color: var(--text-4); margin-top: 1px; }
+  .rank .a { font-size: 15.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rank .tag { font-size: 10.5px; color: var(--text-3); background: var(--chip); border-radius: 5px; padding: 1px 5px; margin-left: 6px; font-weight: 500; }
+  .foot-note { font-size: 11px; color: var(--text-4); line-height: 1.7; padding: 10px 16px 26px; }
+</style>
+</head>
+<body>
+
+<div class="statusbar" style="background:#fff">
+  <span class="sb-time">15:16</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">4G</span>
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="nav">
+  <span class="nv-b">‹</span>
+  <span class="nv-t">8月支出排行</span>
+  <span class="nv-p"></span>
+</div>
+
+<div class="sum">
+  <span class="n">共 <b>15</b> 笔 · 合计 <b>872.66</b></span>
+  <span class="sort">按金额降序</span>
+</div>
+<div class="sep"></div>
+
+<div class="rank">
+  <div class="li">
+    <span class="idx hi">1</span>
+    <span class="body"><div class="n">购 8/28 杭→郑<span class="tag">交通</span></div><div class="d">08月14日</div></span>
+    <span class="a">-180.00</span>
+  </div>
+  <div class="li">
+    <span class="idx hi">2</span>
+    <span class="body"><div class="n">购 8/30 郑→杭 候补<span class="tag">交通</span></div><div class="d">08月16日</div></span>
+    <span class="a">-180.00</span>
+  </div>
+  <div class="li">
+    <span class="idx hi">3</span>
+    <span class="body"><div class="n">购 8/28 杭→郑<span class="tag">交通</span></div><div class="d">08月14日</div></span>
+    <span class="a">-135.50</span>
+  </div>
+  <div class="li">
+    <span class="idx">4</span>
+    <span class="body"><div class="n">购 8/28 杭→郑<span class="tag">交通</span></div><div class="d">08月16日</div></span>
+    <span class="a">-135.50</span>
+  </div>
+  <div class="li">
+    <span class="idx">5</span>
+    <span class="body"><div class="n">镜子<span class="tag">购物</span></div><div class="d">08月18日</div></span>
+    <span class="a">-59.00</span>
+  </div>
+  <div class="li">
+    <span class="idx">6</span>
+    <span class="body"><div class="n">买菜<span class="tag">线上买菜</span></div><div class="d">08月11日</div></span>
+    <span class="a">-38.90</span>
+  </div>
+  <div class="li">
+    <span class="idx">7</span>
+    <span class="body"><div class="n">晚饭<span class="tag">餐饮</span></div><div class="d">08月07日</div></span>
+    <span class="a">-26.62</span>
+  </div>
+  <div class="li">
+    <span class="idx">8</span>
+    <span class="body"><div class="n">洗衣液<span class="tag">购物</span></div><div class="d">08月22日</div></span>
+    <span class="a">-24.70</span>
+  </div>
+  <div class="li">
+    <span class="idx">9</span>
+    <span class="body"><div class="n">买菜<span class="tag">线上买菜</span></div><div class="d">08月19日</div></span>
+    <span class="a">-24.60</span>
+  </div>
+  <div class="li">
+    <span class="idx">10</span>
+    <span class="body"><div class="n">早餐<span class="tag">餐饮</span></div><div class="d">08月25日</div></span>
+    <span class="a">-18.00</span>
+  </div>
+  <div class="li">
+    <span class="idx">11</span>
+    <span class="body"><div class="n">地铁充值<span class="tag">交通</span></div><div class="d">08月03日</div></span>
+    <span class="a">-17.50</span>
+  </div>
+  <div class="li">
+    <span class="idx">12</span>
+    <span class="body"><div class="n">买菜<span class="tag">线上买菜</span></div><div class="d">08月28日</div></span>
+    <span class="a">-13.34</span>
+  </div>
+  <div class="li">
+    <span class="idx">13</span>
+    <span class="body"><div class="n">咖啡<span class="tag">餐饮</span></div><div class="d">08月12日</div></span>
+    <span class="a">-9.00</span>
+  </div>
+  <div class="li">
+    <span class="idx">14</span>
+    <span class="body"><div class="n">公交<span class="tag">交通</span></div><div class="d">08月20日</div></span>
+    <span class="a">-5.00</span>
+  </div>
+  <div class="li">
+    <span class="idx">15</span>
+    <span class="body"><div class="n">豆浆<span class="tag">餐饮</span></div><div class="d">08月30日</div></span>
+    <span class="a">-5.00</span>
+  </div>
+</div>
+
+<div class="foot-note">
+  入口：S6「支出排行」右上角「查看更多 ›」。排序键与前 5 完全一致（金额降序，并列时按记账先后 —— 第 14、15 笔同为 5.00 就是这条规则）；名次列自适应宽度，三位数名次不被截。<br>
+  点任意一条 → 回到月度报告并交回账单页，把明细页定位到这一笔并行内编辑（S4）；本页不提供第二个编辑入口。<br>
+  标题里的月号跟着 S6 当前看的月份走；该月无支出时整列换成空态「8月没有支出记录」。本页只给支出侧，收入区不设「查看更多」。
+</div>
+
+</body>
+</html>

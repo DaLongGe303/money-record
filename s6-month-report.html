@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S6 月度报告</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { background: var(--bg); min-height: 0; }
+  .rpt-hd { background: linear-gradient(180deg, var(--primary) 0%, #FFD873 100%); padding: 42px 16px 26px; }
+  .rpt-hd .rh-top { display: flex; align-items: center; justify-content: space-between; height: 30px; }
+  .rpt-hd .rh-back { font-size: 20px; font-weight: 700; }
+  .rpt-hd .rh-sw { font-size: 12.5px; color: rgba(31,31,31,.62); }
+  /* 翻月只留滚轮入口（2026-09-07 调整：原为「◀ ▶」两个箭头按钮）*/
+  .rpt-hd .rh-sw .caret { font-style: normal; font-size: 10px; margin-left: 3px; }
+  .rpt-hd .rh-title { font-size: 26px; font-weight: 700; margin-top: 6px; }
+  .rpt-hd .rh-sub { font-size: 12.5px; color: rgba(31,31,31,.6); margin-top: 2px; }
+  .wrap { padding: 0 12px 26px; }
+  .card { margin-top: -14px; }
+  .card + .card { margin-top: 12px; }
+  .hd-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .hd-row .t { font-size: 16.5px; font-weight: 700; }
+  .hd-row .m { font-size: 12px; color: var(--text-3); }
+  .hd-row .m.link { color: var(--primary-deep); font-weight: 600; }
+
+  .trio { display: flex; gap: 6px; }
+  .trio .tt { flex: 1; }
+  .trio .tt .k { font-size: 11.5px; color: var(--text-3); }
+  .trio .tt .v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.3px; }
+  .trio .tt .v.g { color: var(--income); }
+  .trio .tt .s { font-size: 11px; color: var(--text-4); }
+
+  .donut-flex { display: flex; align-items: center; gap: 14px; }
+  .donut-flex svg { width: 132px; height: 132px; flex: 0 0 auto; }
+  .donut-flex .lg { flex: 1; }
+  .dcenter { font-size: 15px; font-weight: 700; fill: var(--text); }
+  .dcenter2 { font-size: 8.5px; fill: var(--text-3); }
+
+  .rk3 { display: grid; grid-template-columns: 16px 1fr 46px 62px; gap: 9px; align-items: center;
+         padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .rk3:last-child { border-bottom: 0; }
+  .rk3 .no { font-size: 12px; font-weight: 700; color: var(--text-4); }
+  .rk3 .nm { min-width: 0; }
+  .rk3 .nm .n { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rk3 .nm .track { height: 4px; background: var(--line); border-radius: 2px; margin-top: 5px; overflow: hidden; }
+  .rk3 .nm .track i { display: block; height: 100%; border-radius: 2px; }
+  .rk3 .pct { text-align: right; color: var(--text-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .rk3 .money { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .top5 { counter-reset: t; }
+  .top5 .li { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .top5 .li:last-child { border-bottom: 0; }
+  .top5 .idx { width: 18px; font-size: 12px; font-weight: 700; color: var(--text-4); }
+  .top5 .idx.hi { color: var(--primary-deep); }
+  .top5 .body { flex: 1; min-width: 0; }
+  .top5 .body .n { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top5 .body .d { font-size: 11.5px; color: var(--text-4); margin-top: 1px; }
+  .top5 .a { font-size: 15.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .top5 .tag { font-size: 10.5px; color: var(--text-3); background: var(--chip); border-radius: 5px; padding: 1px 5px; margin-left: 6px; font-weight: 500; }
+
+  .trend svg { width: 100%; height: 128px; display: block; }
+  .axis text { font-size: 8.5px; fill: var(--text-4); }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .peak { fill: var(--primary-deep); font-size: 9px; font-weight: 700; }
+
+  .bars { display: flex; align-items: flex-end; gap: 12px; height: 128px; padding-top: 14px; }
+  .bars .b { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .bars .b .v { font-size: 10.5px; color: var(--text-3); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .bars .b .fill { width: 100%; max-width: 30px; border-radius: 5px 5px 0 0; background: #F0E3C0; }
+  .bars .b.cur .fill { background: var(--primary); }
+  .bars .b.cur .v { color: var(--text); font-weight: 700; }
+  .bars .b .lb { font-size: 10.5px; color: var(--text-4); margin-top: 6px; }
+  .bars-axis { border-top: 1px solid var(--line); display: flex; gap: 12px; }
+  .bars-axis .b { flex: 1; text-align: center; }
+
+  .mom { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .mom:last-child { border-bottom: 0; }
+  .mom .no { width: 16px; font-size: 12px; font-weight: 700; color: var(--text-4); }
+  .mom .nm { flex: 1; }
+  .mom .ch { font-size: 13px; font-weight: 600; color: var(--danger); font-variant-numeric: tabular-nums; }
+  .mom .ch.dn { color: var(--income); }
+  .mom .base { font-size: 11px; color: var(--text-4); display: block; font-weight: 400; }
+  .foot-note { font-size: 11px; color: var(--text-4); line-height: 1.7; padding-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="statusbar on-bg" style="color:#1F1F1F">
+  <span class="sb-time">15:11</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">4G</span>
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="rpt-hd">
+  <div class="rh-top">
+    <span class="rh-back">‹</span>
+    <span class="rh-sw">2026年8月 <i class="caret">▾</i></span>
+  </div>
+  <div class="rh-title">8月账单</div>
+  <div class="rh-sub">15 笔支出 · 3 笔收入 · 记账覆盖 9 天</div>
+</div>
+
+<div class="wrap">
+
+  <!-- 1 概览 -->
+  <div class="card">
+    <div class="trio">
+      <div class="tt">
+        <div class="k">本月结余</div>
+        <div class="v">-437.16</div>
+        <div class="s">上月 0.00</div>
+      </div>
+      <div class="tt">
+        <div class="k">本月收入</div>
+        <div class="v g">435.50</div>
+        <div class="s">3 笔</div>
+      </div>
+      <div class="tt">
+        <div class="k">本月支出</div>
+        <div class="v">872.66</div>
+        <div class="s">15 笔</div>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="barline">
+        <span class="bl-k">支出</span>
+        <span class="bl-track"><i class="bl-fill" style="width:100%;display:block"></i></span>
+        <span class="bl-v">872.66</span>
+      </div>
+      <div class="barline">
+        <span class="bl-k">收入</span>
+        <span class="bl-track"><i class="bl-fill income" style="width:50.0%;display:block"></i></span>
+        <span class="bl-v">435.50</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 分类占比 -->
+  <div class="card">
+    <div class="hd-row"><span class="t">支出类别</span><span class="m">4 个分类</span></div>
+    <div class="donut-flex">
+      <svg viewBox="0 0 160 160">
+        <g transform="rotate(-90 80 80)">
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#5B8FF9" stroke-width="34"
+                  stroke-dasharray="282.30 94.69" stroke-dashoffset="0"></circle>
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#5AD8A6" stroke-width="34"
+                  stroke-dasharray="36.16 340.83" stroke-dashoffset="-282.30"></circle>
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#F6903D" stroke-width="34"
+                  stroke-dasharray="33.19 343.80" stroke-dashoffset="-318.46"></circle>
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#FFC53D" stroke-width="34"
+                  stroke-dasharray="25.32 351.67" stroke-dashoffset="-351.65"></circle>
+        </g>
+        <text class="dcenter" x="80" y="77" text-anchor="middle">872.66</text>
+        <text class="dcenter2" x="80" y="91" text-anchor="middle">支出合计</text>
+      </svg>
+      <div class="lg">
+        <table class="legend-table">
+          <thead><tr><th>类别</th><th>占比</th><th>金额</th></tr></thead>
+          <tbody>
+            <tr><td><i class="sw" style="background:#5B8FF9"></i>交通</td><td>74.9%</td><td>653.50</td></tr>
+            <tr><td><i class="sw" style="background:#5AD8A6"></i>购物</td><td>9.6%</td><td>83.70</td></tr>
+            <tr><td><i class="sw" style="background:#F6903D"></i>线上买菜</td><td>8.8%</td><td>76.84</td></tr>
+            <tr><td><i class="sw" style="background:#FFC53D"></i>餐饮</td><td>6.7%</td><td>58.62</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 分类排名 -->
+  <div class="card">
+    <div class="hd-row"><span class="t">分类金额排名</span><span class="m link">按金额降序 ›</span></div>
+    <div class="rk3">
+      <span class="no">1</span>
+      <span class="nm"><span class="n">交通</span><span class="track" style="display:block"><i style="width:100%;background:#5B8FF9;display:block"></i></span></span>
+      <span class="pct">74.9%</span><span class="money">653.50</span>
+    </div>
+    <div class="rk3">
+      <span class="no">2</span>
+      <span class="nm"><span class="n">购物</span><span class="track" style="display:block"><i style="width:12.8%;background:#5AD8A6;display:block"></i></span></span>
+      <span class="pct">9.6%</span><span class="money">83.70</span>
+    </div>
+    <div class="rk3">
+      <span class="no">3</span>
+      <span class="nm"><span class="n">线上买菜</span><span class="track" style="display:block"><i style="width:11.8%;background:#F6903D;display:block"></i></span></span>
+      <span class="pct">8.8%</span><span class="money">76.84</span>
+    </div>
+    <div class="rk3">
+      <span class="no">4</span>
+      <span class="nm"><span class="n">餐饮</span><span class="track" style="display:block"><i style="width:9.0%;background:#FFC53D;display:block"></i></span></span>
+      <span class="pct">6.7%</span><span class="money">58.62</span>
+    </div>
+  </div>
+
+  <!-- 4 单笔排行 -->
+  <div class="card">
+    <div class="hd-row"><span class="t">支出排行</span><span class="m link">查看更多 ›</span></div>
+    <div class="top5">
+      <div class="li">
+        <span class="idx hi">1</span>
+        <span class="body"><div class="n">购 8/28 杭→郑<span class="tag">交通</span></div><div class="d">08月14日</div></span>
+        <span class="a">-180.00</span>
+      </div>
+      <div class="li">
+        <span class="idx hi">2</span>
+        <span class="body"><div class="n">购 8/30 郑→杭 候补<span class="tag">交通</span></div><div class="d">08月16日</div></span>
+        <span class="a">-180.00</span>
+      </div>
+      <div class="li">
+        <span class="idx hi">3</span>
+        <span class="body"><div class="n">购 8/28 杭→郑<span class="tag">交通</span></div><div class="d">08月14日</div></span>
+        <span class="a">-135.50</span>
+      </div>
+      <div class="li">
+        <span class="idx">4</span>
+        <span class="body"><div class="n">购 8/28 杭→郑<span class="tag">交通</span></div><div class="d">08月16日</div></span>
+        <span class="a">-135.50</span>
+      </div>
+      <div class="li">
+        <span class="idx">5</span>
+        <span class="body"><div class="n">镜子<span class="tag">购物</span></div><div class="d">08月18日</div></span>
+        <span class="a">-59.00</span>
+      </div>
+    </div>
+    <div class="foot-note">右上角「查看更多 ›」→ 整月完整榜单（S6a，见 08b 屏）；点任意一条 → 回明细页并展开这一笔的行内编辑（S4）。金额并列时按记账时间先后排序。</div>
+  </div>
+
+  <!-- 5 每日趋势 -->
+  <div class="card trend">
+    <div class="hd-row"><span class="t">支出趋势</span><span class="m">单位：元</span></div>
+    <div class="metrics3">
+      <div class="m3"><div class="k">单日支出最高</div><div class="v">326.35</div><div class="s">8月14日</div></div>
+      <div class="m3"><div class="k">日均支出</div><div class="v">28.15</div><div class="s">÷ 31 天</div></div>
+      <div class="m3"><div class="k">本月支出</div><div class="v">872.66</div><div class="s">15 笔</div></div>
+    </div>
+    <svg viewBox="0 0 358 148" preserveAspectRatio="none">
+      <line class="grid" x1="14" y1="112" x2="344" y2="112"></line>
+      <line class="grid" x1="14" y1="63" x2="344" y2="63" stroke-dasharray="3 3"></line>
+      <line class="grid" x1="14" y1="14" x2="344" y2="14" stroke-dasharray="3 3"></line>
+      <polygon fill="rgba(255,197,61,.28)"
+        points="14,112 25,112 36,112 47,112 58,112 69,112 80,100.9 91,112 102,99 113,97.5 124,112 135,92.8 146,112 157,14 168,112 179,17.1 190,96.9 201,86.5 212,103.2 223,112 234,112 245,112 256,112 267,112 278,112 289,112 300,112 311,112 322,112 333,112 344,112 344,112 14,112"></polygon>
+      <polyline fill="none" stroke="#F5A623" stroke-width="1.8" stroke-linejoin="round"
+        points="14,112 25,112 36,112 47,112 58,112 69,112 80,100.9 91,112 102,99 113,97.5 124,112 135,92.8 146,112 157,14 168,112 179,17.1 190,96.9 201,86.5 212,103.2 223,112 234,112 245,112 256,112 267,112 278,112 289,112 300,112 311,112 322,112 333,112 344,112"></polyline>
+      <g fill="#F5A623">
+        <circle cx="80" cy="100.9" r="2.4"></circle><circle cx="102" cy="99" r="2.4"></circle>
+        <circle cx="113" cy="97.5" r="2.4"></circle><circle cx="135" cy="92.8" r="2.4"></circle>
+        <circle cx="157" cy="14" r="3.4"></circle><circle cx="179" cy="17.1" r="3.4"></circle>
+        <circle cx="190" cy="96.9" r="2.4"></circle><circle cx="201" cy="86.5" r="2.4"></circle>
+        <circle cx="212" cy="103.2" r="2.4"></circle>
+      </g>
+      <text class="peak" x="157" y="9" text-anchor="middle">326.35</text>
+      <g class="axis" text-anchor="middle">
+        <text x="14" y="126">01</text><text x="58" y="126">05</text><text x="113" y="126">10</text>
+        <text x="157" y="126">14</text><text x="201" y="126">18</text><text x="245" y="126">22</text>
+        <text x="300" y="126">27</text><text x="344" y="126">31</text>
+      </g>
+    </svg>
+    <div class="foot-note">无支出的日期按 0 绘制；Y 轴上限取当月单日最高值。</div>
+  </div>
+
+  <!-- 6 跨月对比 -->
+  <div class="card">
+    <div class="hd-row"><span class="t">月支出对比</span><span class="m">近 6 个月</span></div>
+    <div class="bars">
+      <div class="b"><span class="v">0</span><span class="fill" style="height:3px"></span></div>
+      <div class="b"><span class="v">0</span><span class="fill" style="height:3px"></span></div>
+      <div class="b"><span class="v">59.31</span><span class="fill" style="height:10px"></span></div>
+      <div class="b"><span class="v">0</span><span class="fill" style="height:3px"></span></div>
+      <div class="b"><span class="v">0</span><span class="fill" style="height:3px"></span></div>
+      <div class="b cur"><span class="v">872.66</span><span class="fill" style="height:98px"></span></div>
+    </div>
+    <div class="bars-axis">
+      <div class="b"><span class="lb">3月</span></div><div class="b"><span class="lb">4月</span></div>
+      <div class="b"><span class="lb">5月</span></div><div class="b"><span class="lb">6月</span></div>
+      <div class="b"><span class="lb">7月</span></div><div class="b"><span class="lb">8月</span></div>
+    </div>
+
+    <div class="hd-row" style="margin-top:20px">
+      <span class="t" style="font-size:15px">8月对比7月 · 变化前三的类别</span>
+      <span class="m">按差额绝对值</span>
+    </div>
+    <div class="mom">
+      <span class="no">1</span><span class="nm">交通<span class="base">7月 0.00 → 8月 653.50</span></span>
+      <span class="ch">↑ 增长 653.50</span>
+    </div>
+    <div class="mom">
+      <span class="no">2</span><span class="nm">购物<span class="base">7月 0.00 → 8月 83.70</span></span>
+      <span class="ch">↑ 增长 83.70</span>
+    </div>
+    <div class="mom">
+      <span class="no">3</span><span class="nm">线上买菜<span class="base">7月 0.00 → 8月 76.84</span></span>
+      <span class="ch">↑ 增长 76.84</span>
+    </div>
+    <div class="foot-note">上月为 0 的分类标注为「新增」；减少的类别以绿色 ↓ 表示（如 <span style="color:#16A34A">↓ 减少 12.00</span>）。柱状图不足 6 个月时按实际月份显示。</div>
+  </div>
+
+  <!-- 7 收入（2026-09-07 调整：原为「只有排名条 + 单笔」，现与支出侧同构，补上环形图 + 图例）-->
+  <div class="card">
+    <div class="hd-row"><span class="t">收入</span><span class="m">3 笔</span></div>
+    <div class="trio" style="margin-bottom:8px">
+      <div class="tt"><div class="k">总收入</div><div class="v g">435.50</div></div>
+      <div class="tt"><div class="k">收入分类数</div><div class="v">3</div></div>
+      <div class="tt"><div class="k">收支比</div><div class="v">49.9%</div><div class="s">收入 ÷ 支出</div></div>
+    </div>
+    <div class="donut-flex" style="margin:14px 0 2px">
+      <svg viewBox="0 0 160 160">
+        <g transform="rotate(-90 80 80)">
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#5B8FF9" stroke-width="34"
+                  stroke-dasharray="173.12 203.87" stroke-dashoffset="0"></circle>
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#5AD8A6" stroke-width="34"
+                  stroke-dasharray="117.29 259.70" stroke-dashoffset="-173.12"></circle>
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#F6903D" stroke-width="34"
+                  stroke-dasharray="86.56 290.43" stroke-dashoffset="-290.41"></circle>
+        </g>
+        <text class="dcenter" x="80" y="77" text-anchor="middle">435.50</text>
+        <text class="dcenter2" x="80" y="91" text-anchor="middle">收入合计</text>
+      </svg>
+      <div class="lg">
+        <table class="legend-table">
+          <thead><tr><th>类别</th><th>占比</th><th>金额</th></tr></thead>
+          <tbody>
+            <tr><td><i class="sw" style="background:#5B8FF9"></i>工资</td><td>45.9%</td><td>200.00</td></tr>
+            <tr><td><i class="sw" style="background:#5AD8A6"></i>其他</td><td>31.1%</td><td>135.50</td></tr>
+            <tr><td><i class="sw" style="background:#F6903D"></i>奖金</td><td>23.0%</td><td>100.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="rk3">
+      <span class="no">1</span>
+      <span class="nm"><span class="n">工资</span><span class="track" style="display:block"><i style="width:100%;background:#5AD8A6;display:block"></i></span></span>
+      <span class="pct">45.9%</span><span class="money">200.00</span>
+    </div>
+    <div class="rk3">
+      <span class="no">2</span>
+      <span class="nm"><span class="n">其他</span><span class="track" style="display:block"><i style="width:67.8%;background:#5AD8A6;display:block"></i></span></span>
+      <span class="pct">31.1%</span><span class="money">135.50</span>
+    </div>
+    <div class="rk3">
+      <span class="no">3</span>
+      <span class="nm"><span class="n">奖金</span><span class="track" style="display:block"><i style="width:50.0%;background:#5AD8A6;display:block"></i></span></span>
+      <span class="pct">23.0%</span><span class="money">100.00</span>
+    </div>
+    <div class="top5" style="margin-top:6px">
+      <div class="li">
+        <span class="idx hi">1</span>
+        <span class="body"><div class="n">8月工资<span class="tag">工资</span></div><div class="d">08月05日</div></span>
+        <span class="a" style="color:#16A34A">+200.00</span>
+      </div>
+      <div class="li">
+        <span class="idx hi">2</span>
+        <span class="body"><div class="n">8/23 郑→杭 火车票退票<span class="tag">其他</span></div><div class="d">08月16日</div></span>
+        <span class="a" style="color:#16A34A">+135.50</span>
+      </div>
+      <div class="li">
+        <span class="idx hi">3</span>
+        <span class="body"><div class="n">项目奖金<span class="tag">奖金</span></div><div class="d">08月21日</div></span>
+        <span class="a" style="color:#16A34A">+100.00</span>
+      </div>
+    </div>
+    <div class="foot-note">该月无任何收入时，本卡片整体隐藏，不留空框。环与图例、排名条用的是同一份分类合计（口径见 PRD §5.4），只是画法不同；收入侧排名条始终用绿色，环的扇区则同支出侧取色。这一屏没有「查看更多」入口（支出排行那条 link 是全站唯一一个）。</div>
+  </div>
+
+</div>
+</body>
+</html>

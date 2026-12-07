@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S9 语音记账 · 录音中</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { display: flex; flex-direction: column; background: var(--bg); position: relative; }
+  .list { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 0 12px; }
+  .dayhead { padding-top: 12px; }
+  .mask { position: absolute; inset: 0; background: rgba(0,0,0,.5); z-index: 55; }
+  .sheet { left: 0; right: 0; bottom: 0; position: absolute; z-index: 60; background: #fff;
+           border-radius: 18px 18px 0 0; padding: 0 0 12px; }
+  .sh-hd { display: flex; align-items: baseline; gap: 10px; padding: 16px 16px 6px; }
+  .sh-hd .t { font-size: 16.5px; font-weight: 700; }
+  .sh-hd .s { font-size: 11.5px; color: var(--text-4); }
+  .sh-hd .mg { margin-left: auto; font-size: 12.5px; color: var(--text-2); border: 1px solid var(--line);
+               border-radius: 20px; padding: 3px 11px; }
+
+  /* 录音态 */
+  .rec-zone { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 16px 12px; }
+  .wave { display: flex; align-items: center; gap: 3.5px; height: 46px; }
+  .wave i { display: block; width: 3.5px; border-radius: 2px; background: var(--primary); }
+  .wave i.hot { background: var(--primary-deep); }
+  .rec-timer { font-size: 15px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .rec-timer b { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -.5px; }
+  .rec-timer .max { color: var(--text-4); }
+  .rec-tip { font-size: 12px; color: var(--text-3); }
+
+  /* 实时字幕 */
+  .live-lb { font-size: 11px; color: var(--text-4); margin: 4px 16px 5px; }
+  .live { margin: 0 16px; background: #F5F6F8; border-left: 3px solid var(--primary);
+          border-radius: 0 8px 8px 0; padding: 11px 12px; min-height: 62px;
+          font-size: 14.5px; line-height: 1.7; color: var(--text); }
+  .live .cur { color: var(--primary-deep); font-weight: 700; }
+  .live .dim { color: var(--text-4); }
+
+                  border-radius: 6px; padding: 3px 9px; }
+  .btns { display: flex; gap: 10px; padding: 14px 16px 2px; }
+  .btns span { flex: 1; text-align: center; padding: 13px 0; border-radius: 10px; font-size: 15.5px;
+               font-weight: 600; background: var(--chip); color: var(--text-2); }
+  .btns .pri { background: var(--primary); color: var(--text); font-weight: 700; }
+</style>
+</head>
+<body class="screen-fixed">
+
+<div class="statusbar">
+  <span class="sb-time">15:17</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="appbar">轻记账</div>
+
+<div class="summary">
+  <div class="sm-month">
+    <div class="sm-label">2026年</div>
+    <div class="sm-value">08<span class="u">月</span><span class="sm-caret">▼</span></div>
+  </div>
+  <div class="sm-sep"></div>
+  <div class="sm-cell">
+    <div class="sm-label">结余</div>
+    <div class="sm-value">-737<span class="cents">.16</span></div>
+  </div>
+  <div class="sm-cell">
+    <div class="sm-label">收入</div>
+    <div class="sm-value">135<span class="cents">.50</span></div>
+  </div>
+  <div class="sm-cell">
+    <div class="sm-label">支出</div>
+    <div class="sm-value">872<span class="cents">.66</span></div>
+  </div>
+</div>
+
+<div class="list">
+  <div class="dayhead">
+    <span class="dh-date">08月28日 星期五</span>
+    <span class="dh-sums">支出 <b>12.00</b></span>
+  </div>
+  <div class="rec">
+    <span class="cat">餐饮</span>
+    <span class="rmk">早餐 · 豆浆油条</span>
+    <span class="amt">-12.00</span>
+  </div>
+  <div class="dayhead">
+    <span class="dh-date">08月18日 星期二</span>
+    <span class="dh-sums">支出 <b>69.05</b></span>
+  </div>
+  <div class="rec">
+    <span class="cat">购物</span>
+    <span class="rmk">镜子</span>
+    <span class="amt">-59.00</span>
+  </div>
+  <div class="rec">
+    <span class="cat">餐饮</span>
+    <span class="rmk">外卖</span>
+    <span class="amt">-10.05</span>
+  </div>
+</div>
+
+<div class="mask"></div>
+
+<div class="sheet">
+  <div class="sh-hd">
+    <span class="t">说一笔账</span>
+    <span class="s">点底部「语音」进入 · 不用一直按着</span>
+    <span class="mg">取消</span>
+  </div>
+
+  <div class="rec-zone">
+    <div class="wave">
+      <i style="height:8px"></i><i style="height:16px"></i><i style="height:26px"></i>
+      <i class="hot" style="height:38px"></i><i style="height:22px"></i><i style="height:32px"></i>
+      <i class="hot" style="height:46px"></i><i style="height:18px"></i><i style="height:28px"></i>
+      <i style="height:12px"></i><i style="height:22px"></i><i class="hot" style="height:36px"></i>
+      <i style="height:20px"></i><i style="height:10px"></i><i style="height:24px"></i>
+      <i style="height:14px"></i><i style="height:6px"></i>
+    </div>
+    <div class="rec-timer"><b>00:03</b><span class="max"> / 00:30</span></div>
+    <div class="rec-tip">正在聆听 · 说完点「说完了」</div>
+  </div>
+
+  <div class="live-lb">实时识别 · 边说边出字</div>
+  <div class="live">“今天下午打车去公司，花了23块5<span class="cur">▍</span></div>
+
+  <div class="btns"><span>取消</span><span class="pri">说完了</span></div>
+
+</div>
+
+<div class="home-indicator" style="bottom:4px;z-index:70"></div>
+
+</body>
+</html>

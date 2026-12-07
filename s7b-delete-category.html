@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S7b 删除已用分类</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { background: var(--bg); height: 844px; overflow: hidden; position: relative; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px 10px; background: #fff; }
+  .nav .nv-b { font-size: 20px; font-weight: 700; }
+  .nav .nv-t { font-size: 16.5px; font-weight: 700; }
+  .nav .nv-p { width: 34px; }
+  .tabs { background: #fff; display: flex; border-bottom: 1px solid var(--line); }
+  .tabs .tb { flex: 1; text-align: center; padding: 12px 0 10px; font-size: 15.5px; color: var(--text-3); position: relative; font-weight: 600; }
+  .tabs .tb.on { color: var(--text); }
+  .tabs .tb.on::after { content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:28px; height:3px; border-radius:2px; background:var(--primary); }
+  .listwrap { padding: 0 12px; }
+  .dlg-mask { position: absolute; inset: 0; background: rgba(0,0,0,.5); z-index: 60; display: grid; place-items: center; }
+  .dlg { width: 324px; background: #fff; border-radius: 18px; overflow: hidden; }
+  .dlg .dg-t { font-size: 17px; font-weight: 700; text-align: center; padding: 22px 20px 8px; }
+  .dlg .dg-c { font-size: 13px; color: var(--text-2); text-align: center; padding: 0 20px 14px; line-height: 1.7; }
+  .dlg .dg-c b { font-variant-numeric: tabular-nums; }
+  .zone { margin: 0 16px; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px 14px; }
+  .zone .z-t { font-size: 13px; font-weight: 700; display: flex; align-items: baseline; }
+  .zone .z-t .op { margin-left: auto; font-size: 11.5px; color: var(--primary-deep); font-weight: 600; }
+  .sel { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 7px; }
+  .sel span { font-size: 12.5px; background: var(--chip); border-radius: 8px; padding: 6px 11px; color: var(--text-2); }
+  .sel span.on { background: var(--primary); color: var(--text); font-weight: 700; }
+  .fallback { margin: 10px 16px 0; font-size: 11.5px; color: var(--text-4); line-height: 1.7;
+              background: var(--chip); border-radius: 10px; padding: 9px 12px; }
+  .fallback b { color: var(--text-2); }
+  .dlg .dg-btns { display: flex; border-top: 1px solid var(--line); margin-top: 16px; }
+  .dlg .dg-btns span { flex: 1; text-align: center; padding: 15px 0; font-size: 15.5px; color: var(--text-3); }
+  .dlg .dg-btns .ok { color: var(--danger); font-weight: 700; border-left: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<div class="statusbar" style="background:#fff">
+  <span class="sb-time">15:15</span>
+  <span class="sb-right"><span class="sb-batt">84</span></span>
+</div>
+
+<div class="nav"><span class="nv-b">‹</span><span class="nv-t">管理分类</span><span class="nv-p"></span></div>
+<div class="tabs">
+  <div class="tb on">支出分类（17）</div>
+  <div class="tb">收入分类（6）</div>
+</div>
+<div class="listwrap">
+  <div class="mgmt">
+    <div class="mg"><span class="drag">⠿</span><span class="nm">餐饮</span><span class="cnt">已记 5 笔</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">交通</span><span class="cnt">已记 6 笔</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">购物</span><span class="cnt">已记 2 笔</span><span class="op">重命名</span><span class="op del">删除</span></div>
+    <div class="mg"><span class="drag">⠿</span><span class="nm">电费</span><span class="cnt">未使用</span><span class="op">重命名</span><span class="op del">删除</span></div>
+  </div>
+</div>
+
+<div class="dlg-mask">
+  <div class="dlg">
+    <div class="dg-t">「餐饮」下还有 5 笔账</div>
+    <div class="dg-c">合计支出 <b>58.62</b> 元，这些账不能一起丢<br>请选一个分类接手，或不选</div>
+
+    <div class="zone">
+      <div class="z-t">转到这个分类<span class="op">只看同类型（支出）</span></div>
+      <div class="sel">
+        <span>线上买菜</span><span>购物</span><span>交通</span><span>日用</span><span>娱乐</span><span>社交</span>
+      </div>
+    </div>
+
+    <div class="fallback">
+      不选 → 这 5 笔自动归入内置的<b>「未分类」</b>，记录和金额都保留，之后可逐笔改回。
+    </div>
+
+    <div class="dg-btns">
+      <span>取消</span><span class="ok">确认删除</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

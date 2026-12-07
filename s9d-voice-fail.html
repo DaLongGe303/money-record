@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S9d 语音记账 · 失败弹框</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { background: var(--bg); position: relative; }
+  .mask { position: absolute; inset: 0; background: rgba(0,0,0,.5); z-index: 55; }
+  .dlg { position: absolute; left: 50%; top: 44%; transform: translate(-50%,-50%);
+         width: 306px; background: #fff; border-radius: 16px; padding: 20px 18px 14px; z-index: 60; }
+  .dlg .t { font-size: 16.5px; font-weight: 700; margin-bottom: 10px; }
+  .dlg .m { font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
+  .dlg .m .code { font-size: 11.5px; color: var(--text-4); display: block; margin-top: 6px; }
+  /* 2026-09-09: 三按钮改竖排——次按钮并排等宽一行 + 主按钮满宽一行，窄屏不再把「重新说」挤成竖排 */
+  .dlg .btns { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .dlg .btns .minor { display: flex; gap: 8px; }
+  .dlg .btns .minor span { flex: 1; text-align: center; padding: 10px 0; border-radius: 9px;
+                           font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--chip); color: var(--text-2); }
+  .dlg .btns .minor .ghost { background: #fff; border: 1px solid var(--primary-deep); color: var(--primary-deep); }
+  .dlg .btns .pri { text-align: center; padding: 10px 0; border-radius: 9px;
+                    font-size: 13px; font-weight: 700; white-space: nowrap; background: var(--primary); color: var(--text); }
+</style>
+</head>
+<body class="screen-fixed">
+
+<div class="statusbar">
+  <span class="sb-time">15:19</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="appbar">轻记账</div>
+
+<div class="mask"></div>
+
+<div class="dlg">
+  <div class="t">说一笔账</div>
+  <div class="m">火山云识别拒绝了请求：Key 对该资源无权限或额度不足；去「语音AI配置」核对云端识别 Key
+    <span class="code">错误细节：HTTP 403 · 识别侧（解析侧失败会写明当前解析厂商名）</span>
+  </div>
+  <div class="btns">
+    <div class="minor"><span class="ghost">语音AI配置</span><span>改用手记</span></div>
+    <span class="pri">重新说</span>
+  </div>
+</div>
+
+<div class="home-indicator" style="bottom:4px;z-index:70"></div>
+
+</body>
+</html>

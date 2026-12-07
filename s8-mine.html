@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S8 我的</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .mine-hd { padding-top: 6px; }
+  .grp { font-size: 12px; color: var(--text-4); padding: 18px 6px 0; }
+</style>
+</head>
+<body class="screen-fixed">
+
+<div class="statusbar">
+  <span class="sb-time">15:16</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">4G</span>
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="mine-hd">
+  <div class="mh-name">本地账本</div>
+  <div class="mh-sub">数据仅存本机 · 无账号无广告 · 仅语音时联网 · v1.0.0</div>
+</div>
+
+<div class="mine-stat">
+  <div class="ms"><div class="v">16</div><div class="k">累计流水（笔）</div></div>
+  <div class="ms"><div class="v">2</div><div class="k">有账月份</div></div>
+  <div class="ms"><div class="v">23</div><div class="k">分类总数</div></div>
+</div>
+
+<div style="padding:0 12px">
+  <div class="grp">账目</div>
+  <div class="menu">
+    <div class="mi">分类管理<span class="mi-r">支出 17 · 收入 6　›</span></div>
+    <div class="mi">导出 CSV 账单<span class="mi-r">按月份选择　›</span></div>
+    <div class="mi">导出完整备份<span class="mi-r">.json · 换手机用　›</span></div>
+    <div class="mi">从备份文件导入<span class="mi-r">合并 / 覆盖　›</span></div>
+  </div>
+
+  <div class="grp">偏好</div>
+  <div class="menu">
+    <div class="mi">语音记账 · AI 解析<span class="mi-r">已开启 · DeepSeek　›</span></div>
+    <div class="mi">默认记账类型<span class="mi-r">支出　›</span></div>
+    <div class="mi">清除全部数据<span class="mi-r" style="color:var(--danger)">需二次确认　›</span></div>
+  </div>
+
+  <div class="grp">关于</div>
+  <div class="menu">
+    <div class="mi">隐私与统计口径<span class="mi-r">仅语音时联网 · 日均算法　›</span></div>
+  </div>
+</div>
+
+<div class="tabbar">
+  <div class="tb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span>明细</span>
+  </div>
+  <div class="tb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V11"/><path d="M11 20V6"/><path d="M16 20v-7"/><path d="M21 20v-4"/></svg>
+    <span>账单</span>
+  </div>
+  <div class="tb-add">
+    <div class="plus"><i>+</i></div>
+    <div class="tb-txt">记账</div>
+  </div>
+  <div class="tb tb-voice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.6" width="6" height="11.2" rx="3"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0"/><path d="M12 18v3.2"/></svg>
+    <span>语音</span>
+  </div>
+  <div class="tb on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.7 4-5.6 7.5-5.6s6.3 1.9 7.5 5.6"/></svg>
+    <span>我的</span>
+  </div>
+</div>
+<div class="home-indicator"></div>
+
+</body>
+</html>

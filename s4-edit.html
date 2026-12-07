@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S4 行内改这笔</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { display: flex; flex-direction: column; background: var(--bg); }
+  .list { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 0 12px; }
+  .keypad { margin-top: 0; flex: 0 0 auto; }
+  .keypad .kp { height: 58px; }
+  .dayhead { padding-top: 12px; }
+  .live { font-size: 10.5px; color: var(--primary-deep); background: var(--primary-soft); border-radius: 5px; padding: 1px 5px; margin-left: 6px; font-weight: 600; }
+</style>
+</head>
+<body class="screen-fixed">
+
+<div class="statusbar">
+  <span class="sb-time">15:13</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">4G</span>
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="appbar">轻记账</div>
+
+<div class="summary">
+  <div class="sm-month">
+    <div class="sm-label">2026年</div>
+    <div class="sm-value">08<span class="u">月</span><span class="sm-caret">▼</span></div>
+  </div>
+  <div class="sm-sep"></div>
+  <div class="sm-cell">
+    <div class="sm-label">结余</div>
+    <div class="sm-value">-737<span class="cents">.16</span></div>
+  </div>
+  <div class="sm-cell">
+    <div class="sm-label">收入</div>
+    <div class="sm-value">135<span class="cents">.50</span></div>
+  </div>
+  <div class="sm-cell">
+    <div class="sm-label">支出</div>
+    <div class="sm-value">872<span class="cents">.66</span></div>
+  </div>
+</div>
+
+<div class="list">
+
+  <div class="dayhead">
+    <span class="dh-date">08月18日 星期二</span>
+    <span class="dh-sums">支出 <b>69.05</b></span>
+  </div>
+
+  <!-- 正在就地编辑的一笔：金额变成输入态 -->
+  <div class="rec editing">
+    <span class="cat">购物</span>
+    <span class="rmk">镜子</span>
+    <span class="amt">-<span class="field"><span class="v">59</span><span class="caret"></span></span></span>
+  </div>
+
+  <div class="edit-strip">
+    <span class="es-k">改这笔</span>
+    <span class="es-link">购物 ›</span>
+    <span class="es-link">08月18日 ›</span>
+    <span class="es-live">金额备注就地改 · 当日合计实时重算</span>
+    <span class="es-del">删除</span>
+  </div>
+
+  <div class="rec">
+    <span class="cat">餐饮</span>
+    <span class="rmk">外卖</span>
+    <span class="amt">-10.05</span>
+  </div>
+
+  <div class="dayhead">
+    <span class="dh-date">08月17日 星期一</span>
+    <span class="dh-sums">支出 <b>32.40</b></span>
+  </div>
+  <div class="rec">
+    <span class="cat">交通</span>
+    <span class="rmk">顺风车</span>
+    <span class="amt">-19.50</span>
+  </div>
+  <div class="rec">
+    <span class="cat">交通</span>
+    <span class="rmk">打车退单违约金</span>
+    <span class="amt">-3.00</span>
+  </div>
+  <div class="rec">
+    <span class="cat">餐饮</span>
+    <span class="rmk">饼丝</span>
+    <span class="amt">-9.90</span>
+  </div>
+
+</div>
+
+<div class="keypad">
+  <div class="kp">7</div><div class="kp">8</div><div class="kp">9</div>
+  <div class="kp fn">+</div>
+
+  <div class="kp">4</div><div class="kp">5</div><div class="kp">6</div>
+  <div class="kp fn">−</div>
+
+  <div class="kp">1</div><div class="kp">2</div><div class="kp">3</div>
+  <div class="kp date"><span class="cal">▦</span>18</div>
+
+  <div class="kp">.</div><div class="kp">0</div>
+  <div class="kp del">⌫</div>
+  <div class="kp done">保存</div>
+</div>
+
+<div class="home-indicator" style="bottom:4px"></div>
+
+</body>
+</html>

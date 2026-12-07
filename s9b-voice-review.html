@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S9b 语音记账 · 解析结果确认</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { display: flex; flex-direction: column; background: var(--bg); position: relative; }
+  .list { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 0 12px; }
+  .dayhead { padding-top: 12px; }
+  .mask { position: absolute; inset: 0; background: rgba(0,0,0,.5); z-index: 55; }
+  .sheet { left: 0; right: 0; bottom: 0; position: absolute; z-index: 60; background: #fff;
+           border-radius: 18px 18px 0 0; padding: 0 0 12px; }
+  .sh-hd { display: flex; align-items: baseline; gap: 10px; padding: 16px 16px 6px; }
+  .sh-hd .t { font-size: 16.5px; font-weight: 700; }
+  .sh-hd .s { font-size: 11.5px; color: var(--text-4); }
+  .sh-hd .mg { margin-left: auto; font-size: 12.5px; color: var(--text-2); border: 1px solid var(--line);
+               border-radius: 20px; padding: 3px 11px; }
+
+  .heard-lb { font-size: 11px; color: var(--text-4); margin: 10px 16px 5px; }
+  .heard { margin: 0 16px 14px; background: #F5F6F8; border-left: 3px solid var(--primary);
+           border-radius: 0 8px 8px 0; padding: 10px 12px; font-size: 14px; line-height: 1.65; color: var(--text); }
+  .heard .hl { background: var(--primary-soft); border-radius: 3px; padding: 0 2px; font-weight: 600; }
+
+  .ai-hd { display: flex; align-items: baseline; gap: 8px; padding: 0 16px 8px; }
+  .ai-hd .t { font-size: 13.5px; font-weight: 700; }
+  .ai-hd .tag { font-size: 10.5px; color: var(--primary-deep); background: var(--primary-soft);
+                border-radius: 4px; padding: 1px 5px; font-weight: 600; }
+  .ai-hd .re { margin-left: auto; font-size: 12px; color: var(--text-3); }
+
+  .ai-card { margin: 0 16px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+             display: flex; align-items: center; gap: 10px; }
+  .ai-card .f-l { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+  .ai-row { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-3); }
+  .ai-row .k { width: 30px; flex: 0 0 30px; color: var(--text-4); }
+  .ai-row .k2 { color: var(--text-4); margin-left: 8px; }
+  .ai-row .v { color: var(--text); }
+  .ai-row .pill { font-size: 12px; padding: 2.5px 11px; border-radius: 8px; background: var(--chip);
+                  color: var(--text-2); font-weight: 600; }
+  .ai-row .pill.on { background: var(--primary); color: var(--text); font-weight: 700; }
+  .ai-amt { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.6px; }
+  .ai-amt .c { font-size: 15px; font-weight: 600; }
+  .ai-note { font-size: 10.5px; color: var(--text-4); margin: 8px 16px 0; line-height: 1.6; }
+
+  .btns { display: flex; gap: 10px; padding: 14px 16px 2px; }
+  .btns span { flex: 1; text-align: center; padding: 13px 0; border-radius: 10px; font-size: 15.5px;
+               font-weight: 600; background: var(--chip); color: var(--text-2); }
+  .btns .pri { background: var(--primary); color: var(--text); font-weight: 700; }
+  .foot-note { font-size: 10.5px; color: var(--text-4); padding: 12px 16px 0; line-height: 1.65; }
+</style>
+</head>
+<body class="screen-fixed">
+
+<div class="statusbar">
+  <span class="sb-time">15:18</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="appbar">轻记账</div>
+
+<div class="summary">
+  <div class="sm-month">
+    <div class="sm-label">2026年</div>
+    <div class="sm-value">08<span class="u">月</span><span class="sm-caret">▼</span></div>
+  </div>
+  <div class="sm-sep"></div>
+  <div class="sm-cell">
+    <div class="sm-label">结余</div>
+    <div class="sm-value">-737<span class="cents">.16</span></div>
+  </div>
+  <div class="sm-cell">
+    <div class="sm-label">收入</div>
+    <div class="sm-value">135<span class="cents">.50</span></div>
+  </div>
+  <div class="sm-cell">
+    <div class="sm-label">支出</div>
+    <div class="sm-value">872<span class="cents">.66</span></div>
+  </div>
+</div>
+
+<div class="list">
+  <div class="dayhead">
+    <span class="dh-date">08月28日 星期五</span>
+    <span class="dh-sums">支出 <b>12.00</b></span>
+  </div>
+  <div class="rec">
+    <span class="cat">餐饮</span>
+    <span class="rmk">早餐 · 豆浆油条</span>
+    <span class="amt">-12.00</span>
+  </div>
+  <div class="dayhead">
+    <span class="dh-date">08月18日 星期二</span>
+    <span class="dh-sums">支出 <b>69.05</b></span>
+  </div>
+  <div class="rec">
+    <span class="cat">购物</span>
+    <span class="rmk">镜子</span>
+    <span class="amt">-59.00</span>
+  </div>
+</div>
+
+<div class="mask"></div>
+
+<div class="sheet">
+  <div class="sh-hd">
+    <span class="t">AI 给你记这一笔</span>
+    <span class="s">确认前不会写进账本</span>
+    <span class="mg">取消</span>
+  </div>
+
+  <div class="heard-lb">识别到的原话（手机系统语音）</div>
+  <div class="heard">“今天下午<em class="hl">打车去公司</em>，花了<em class="hl">23块5</em>”</div>
+
+  <div class="ai-hd">
+    <span class="t">解析结果</span>
+    <span class="tag">DeepSeek · 已匹配你的分类表</span>
+    <span class="re">重新说</span>
+  </div>
+
+  <div class="ai-card">
+    <div class="f-l">
+      <div class="ai-row"><span class="k">类型</span><span class="pill on">支出</span><span class="k2">分类</span><span class="pill on">交通</span></div>
+      <div class="ai-row"><span class="k">备注</span><span class="v">打车去公司</span></div>
+      <div class="ai-row"><span class="k">日期</span><span class="v">今天 08-28</span></div>
+    </div>
+    <div class="ai-amt">-23<span class="c">.50</span></div>
+  </div>
+  <div class="ai-note">
+    四个字段都可以点着改；改完就是普通的一笔账，和手动记的完全一样。原话不会写进备注。
+  </div>
+
+  <div class="btns"><span>取消</span><span class="pri">确认入账</span></div>
+
+  <div class="foot-note">
+    识别与解析均需联网。发给 AI 的只有你的原话文字 + 你的分类名列表，不发送任何历史账目；原话不留存、不进备份。
+  </div>
+</div>
+
+<div class="home-indicator" style="bottom:4px;z-index:70"></div>
+
+</body>
+</html>

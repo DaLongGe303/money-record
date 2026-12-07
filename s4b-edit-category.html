@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S4b 行内改分类</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { display: flex; flex-direction: column; background: var(--bg); position: relative; }
+  .list { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 0 12px; }
+  .dayhead { padding-top: 12px; }
+  .mask { position: absolute; inset: 0; background: rgba(0,0,0,.45); z-index: 55; }
+  .sheet { left: 0; right: 0; bottom: 0; position: absolute; z-index: 60; background: #fff;
+           border-radius: 18px 18px 0 0; padding: 0 0 8px; }
+  .sh-hd { display: flex; align-items: baseline; gap: 10px; padding: 16px 16px 8px; }
+  .sh-hd .t { font-size: 16.5px; font-weight: 700; }
+  .sh-hd .s { font-size: 11.5px; color: var(--text-4); }
+  .sh-hd .mg { margin-left: auto; font-size: 12.5px; color: var(--text-2); border: 1px solid var(--line);
+               border-radius: 20px; padding: 3px 11px; }
+  .tabs { display: flex; gap: 8px; padding: 0 16px 12px; }
+  .tabs span { font-size: 13.5px; padding: 5px 18px; border-radius: 20px; background: var(--chip); color: var(--text-3); font-weight: 600; }
+  .tabs span.on { background: var(--primary); color: var(--text); }
+  .sh-note { font-size: 11.5px; color: var(--text-4); padding: 10px 16px 0; line-height: 1.6; }
+</style>
+</head>
+<body class="screen-fixed">
+
+<div class="statusbar">
+  <span class="sb-time">15:14</span>
+  <span class="sb-right">
+    <span style="font-size:10.5px;font-weight:600">4G</span>
+    <span style="font-size:10.5px;font-weight:600">5G</span>
+    <span class="sb-batt">84</span>
+  </span>
+</div>
+
+<div class="appbar">轻记账</div>
+
+<div class="summary">
+  <div class="sm-month">
+    <div class="sm-label">2026年</div>
+    <div class="sm-value">08<span class="u">月</span><span class="sm-caret">▼</span></div>
+  </div>
+  <div class="sm-sep"></div>
+  <div class="sm-cell">
+    <div class="sm-label">结余</div>
+    <div class="sm-value">-737<span class="cents">.16</span></div>
+  </div>
+  <div class="sm-cell">
+    <div class="sm-label">收入</div>
+    <div class="sm-value">135<span class="cents">.50</span></div>
+  </div>
+  <div class="sm-cell">
+    <div class="sm-label">支出</div>
+    <div class="sm-value">872<span class="cents">.66</span></div>
+  </div>
+</div>
+
+<div class="list">
+  <div class="dayhead">
+    <span class="dh-date">08月18日 星期二</span>
+    <span class="dh-sums">支出 <b>69.05</b></span>
+  </div>
+  <div class="rec editing">
+    <span class="cat">购物</span>
+    <span class="rmk">镜子</span>
+    <span class="amt">-59.00</span>
+  </div>
+  <div class="rec">
+    <span class="cat">餐饮</span>
+    <span class="rmk">外卖</span>
+    <span class="amt">-10.05</span>
+  </div>
+  <div class="dayhead">
+    <span class="dh-date">08月17日 星期一</span>
+    <span class="dh-sums">支出 <b>32.40</b></span>
+  </div>
+  <div class="rec">
+    <span class="cat">交通</span>
+    <span class="rmk">顺风车</span>
+    <span class="amt">-19.50</span>
+  </div>
+</div>
+
+<div class="mask"></div>
+
+<div class="sheet">
+  <div class="sh-hd">
+    <span class="t">改分类</span>
+    <span class="s">镜子 · 59.00</span>
+    <span class="mg">管理分类</span>
+  </div>
+  <div class="tabs"><span class="on">支出</span><span>收入</span></div>
+  <div class="catzone" style="padding:0 16px 4px">
+    <div class="catgrid">
+      <div class="cg">线上买菜</div><div class="cg">餐饮</div><div class="cg">交通</div><div class="cg on">购物</div>
+      <div class="cg">电费</div><div class="cg">燃气费</div><div class="cg">孩子</div><div class="cg">住房</div>
+      <div class="cg">日用</div><div class="cg">通讯</div><div class="cg">医疗</div><div class="cg">娱乐</div>
+      <div class="cg">服饰</div><div class="cg">居家</div><div class="cg">长辈</div><div class="cg">社交</div>
+    </div>
+  </div>
+  <div class="sh-note">
+    支出 / 收入在此切换：换成收入分类后，这笔会从「支出」变成「收入」，当月结余随之重算。<br>
+    点分类立即生效并收起弹层；改日期用同一个弹层位置的日期滚轮（见 S3）。
+  </div>
+</div>
+
+<div class="home-indicator" style="bottom:4px;z-index:70"></div>
+
+</body>
+</html>
